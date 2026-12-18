@@ -3,7 +3,12 @@
   import { opCounts } from '../app/format'
 
   const counts = $derived(app.focus ? opCounts(app.focus) : null)
-  const effects = $derived(app.focus ? app.focus.raw.derived_effect_names.join('·') || 'pure' : '')
+  const effects = $derived.by(() => {
+    const r = app.focus?.raw
+    if (!r) return ''
+    const names = r.derived_effects === null ? r.declared_effect_names : r.derived_effect_names
+    return names.join('·') || 'pure'
+  })
   const bundleId = $derived(app.model?.doc.bundle?.bundle_id ?? '')
 </script>
 

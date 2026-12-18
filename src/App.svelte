@@ -20,20 +20,29 @@
   }
 
   async function loadFile(file: File) {
-    app.load(await file.text(), file.name)
+    try {
+      app.load(await file.text(), file.name)
+    } catch (e) {
+      app.error = `Could not read ${file.name}: ${(e as Error).message}`
+    }
   }
 
   onMount(() => {
     const onHash = () => app.syncFromHash()
     window.addEventListener('hashchange', onHash)
+    window.addEventListener('popstate', onHash)
     loadUrl(new URLSearchParams(location.search).get('graph') ?? 'samples/bhttpd.graph.json')
-    return () => window.removeEventListener('hashchange', onHash)
+    return () => {
+      window.removeEventListener('hashchange', onHash)
+      window.removeEventListener('popstate', onHash)
+    }
   })
 
   function onKey(e: KeyboardEvent) {
     const t = e.target as HTMLElement
     if (t.closest('input, textarea, .cm-editor')) return
-    if (e.key === '[') history.back()
+    if (e.metaKey || e.ctrlKey || e.altKey) return
+    if (e.key === '[') app.back()
     else if (e.key === ']') history.forward()
     else if (e.key === '/') {
       e.preventDefault()

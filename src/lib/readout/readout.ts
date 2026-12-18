@@ -68,7 +68,7 @@ export function buildReadout(cell: Cell, model: GraphModel): Readout {
       } else if ((n.kind === 'call' || n.kind === 'spawn') && n.call_target) {
         const text = idx.slice(span.start_byte, span.end_byte)
         const m = CALL_TARGET.exec(text)
-        if (m) {
+        if (m && model.byId.has(n.call_target)) {
           const from = idx.toChar(span.start_byte) + m.index + m[0].length - m[1].length
           links.push({ from, to: from + m[1].length, targetId: n.call_target, sealed: !!n.call_target_sealed })
         }

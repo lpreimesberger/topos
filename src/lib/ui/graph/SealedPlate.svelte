@@ -51,7 +51,7 @@
 </g>
 
 <style>
-  .node { cursor: pointer; outline: none; transition: transform var(--tp-dur-refocus) var(--tp-ease); }
+  .node { cursor: pointer; transition: transform var(--tp-dur-refocus) var(--tp-ease); }
   .body { fill: var(--tp-sealed-plate-0); stroke: var(--tp-sealed-strong); stroke-opacity: 0.55; }
   .hatch, .double { opacity: 0; pointer-events: none; }
   .double { fill: none; stroke: var(--tp-sealed-strong); }

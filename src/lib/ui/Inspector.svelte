@@ -9,7 +9,7 @@
   const cell = $derived(app.focus)
   const counts = $derived(cell ? opCounts(cell) : null)
   const linear = $derived(cell ? linearTypes(cell) : [])
-  const effects = $derived(cell ? (cell.raw.derived_effect_names.length ? cell.raw.derived_effect_names : cell.raw.declared_effect_names) : [])
+  const effects = $derived(cell ? (cell.raw.derived_effects === null ? cell.raw.declared_effect_names : cell.raw.derived_effect_names) : [])
   const origin = $derived(cell?.raw.origin)
   const TABS: { id: InspectorTab; label: string }[] = [
     { id: 'readout', label: 'READOUT' },

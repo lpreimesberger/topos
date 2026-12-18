@@ -22,4 +22,15 @@ describe('parseGraph', () => {
   it('rejects a non-object', () => {
     expect(() => parseGraph('42')).toThrow(/must be an object/)
   })
+  it('rejects a malformed subgraph with a located message', () => {
+    const doc = JSON.parse(fixtureText())
+    delete doc.subgraphs[3].sexpr
+    expect(() => parseGraph(JSON.stringify(doc))).toThrow(/subgraphs\[3\]: sexpr/)
+  })
+  it('rejects a malformed origin', () => {
+    const doc = JSON.parse(fixtureText())
+    const i = doc.subgraphs.findIndex((s: { origin?: unknown }) => s.origin)
+    doc.subgraphs[i].origin = { package: 'x' }
+    expect(() => parseGraph(JSON.stringify(doc))).toThrow(/origin is malformed/)
+  })
 })

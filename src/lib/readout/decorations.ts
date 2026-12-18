@@ -1,4 +1,4 @@
-import { Decoration, EditorView, WidgetType, type DecorationSet } from '@codemirror/view'
+import { Decoration, EditorView, WidgetType, keymap, type DecorationSet } from '@codemirror/view'
 import { StateField, type Extension, type Range } from '@codemirror/state'
 import type { LineNote, Readout, RegionBand } from './readout'
 
@@ -66,6 +66,18 @@ export function readoutDecorations(r: Readout, onNavigate: (cellId: string) => v
   })
   return [
     field,
+    keymap.of([
+      {
+        key: 'Enter',
+        run(view) {
+          const pos = view.state.selection.main.head
+          const link = r.links.find((l) => pos >= l.from && pos <= l.to)
+          if (!link) return false
+          onNavigate(link.targetId)
+          return true
+        },
+      },
+    ]),
     EditorView.domEventHandlers({
       click(e) {
         const el = (e.target as HTMLElement).closest('[data-target]')

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from 'svelte'
   import { app } from '../app/state.svelte'
   import { neighborhood } from '../graph/neighborhood'
   import { layoutHood } from '../stage/layout'
@@ -7,27 +8,32 @@
   import SealedPlate from './graph/SealedPlate.svelte'
   import BedrockTab from './graph/BedrockTab.svelte'
 
-  let width = $state(620)
-  let height = $state(620)
+  // 0 until measured; layout falls back to 620 so jsdom tests and the first frame still render.
+  let width = $state(0)
+  let height = $state(0)
   let svg: SVGSVGElement | undefined = $state()
   // Suppress the refocus glide until the real size has been measured and rendered once.
   let ready = $state(false)
   $effect(() => {
-    if (ready || width === 620 || width === 0) return
+    if (ready || width === 0) return
     const id = requestAnimationFrame(() => (ready = true))
     return () => cancelAnimationFrame(id)
   })
 
   const hood = $derived(app.model && app.focusId ? neighborhood(app.model, app.focusId, app.hops) : null)
-  const lay = $derived(hood ? layoutHood(hood, width, height) : null)
+  const lay = $derived(hood ? layoutHood(hood, width || 620, height || 620) : null)
   const focusNode = $derived(lay?.nodes.find((n) => n.kind === 'focus'))
   const ticks = Array.from({ length: 24 }, (_, i) => (i * 15 * Math.PI) / 180)
-  const go = (id: string) => app.go(id)
+  // Re-focus the activated cell after re-render: it may switch component (plate → focus hex) and lose DOM focus.
+  const go = (id: string) => {
+    app.go(id)
+    tick().then(() => svg?.querySelector<SVGGElement>(`[data-key="${CSS.escape(id)}"]`)?.focus())
+  }
 
   const DIRS: Record<string, Dir> = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }
   function onKey(e: KeyboardEvent) {
     if (e.key === 'Escape') {
-      history.back()
+      app.back()
       return
     }
     const dir = DIRS[e.key]

@@ -16,7 +16,6 @@
       lineNumbers(),
       EditorView.lineWrapping,
       EditorState.readOnly.of(true),
-      EditorView.editable.of(false),
       sexprLanguage,
       sexprHighlight,
     ]
@@ -50,7 +49,7 @@
 <style>
   .readout { flex: 1; min-height: 0; overflow: hidden; }
   .readout :global(.cm-editor) { height: 100%; background: transparent; color: var(--tp-sx-text); font-size: var(--tp-fs-sm); }
-  .readout :global(.cm-editor.cm-focused) { outline: none; }
+  .readout :global(.cm-editor.cm-focused) { outline: 2px solid var(--tp-focus); outline-offset: -2px; }
   .readout :global(.cm-scroller) { font-family: var(--tp-font-mono); line-height: var(--tp-lh-code); }
   .readout :global(.cm-gutters) { background: transparent; border: 0; color: var(--tp-text-muted); }
   .readout :global(.cm-line) { position: relative; }

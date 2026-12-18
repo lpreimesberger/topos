@@ -11,6 +11,9 @@ describe('route', () => {
     expect(parseHash('')).toBeNull()
     expect(parseHash('#/other')).toBeNull()
   })
+  it('returns null for a malformed percent-encoding', () => {
+    expect(parseHash('#/cell/%E0%A4%A')).toBeNull()
+  })
   it('resolves by name, full hash, or hash prefix', () => {
     const m = fixtureModel()
     const c = cellByName('plain_stream_file')

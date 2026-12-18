@@ -47,7 +47,7 @@
 </g>
 
 <style>
-  .node { cursor: pointer; outline: none; transition: transform var(--tp-dur-refocus) var(--tp-ease); }
+  .node { cursor: pointer; transition: transform var(--tp-dur-refocus) var(--tp-ease); }
   .body { fill: var(--tp-panel); stroke: var(--tp-cell); stroke-width: 1.2; transition: stroke var(--tp-dur-fast); }
   .inner, .spoke { fill: none; stroke: var(--tp-cell); opacity: 0.35; }
   .notch { fill: none; stroke: var(--tp-cell); stroke-dasharray: 3 5; opacity: 0.7; }

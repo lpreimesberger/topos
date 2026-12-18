@@ -41,8 +41,16 @@ class AppState {
     const c = this.model?.byId.get(cellId)
     if (!c) return
     const next = cellHash(c.name)
-    if (location.hash === next) this.syncFromHash()
-    else location.hash = next
+    if (location.hash !== next) {
+      const depth = ((history.state as { toposDepth?: number } | null)?.toposDepth ?? 0) + 1
+      history.pushState({ toposDepth: depth }, '', next)
+    }
+    this.syncFromHash()
+  }
+
+  /** Back within Topos only; never navigates out of the app. */
+  back() {
+    if (((history.state as { toposDepth?: number } | null)?.toposDepth ?? 0) > 0) history.back()
   }
 
   toggleTheme() {

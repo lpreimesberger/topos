@@ -6,7 +6,12 @@ export function cellHash(ref: string): string {
 
 export function parseHash(hash: string): string | null {
   const m = /^#\/cell\/(.+)$/.exec(hash)
-  return m ? decodeURIComponent(m[1]) : null
+  if (!m) return null
+  try {
+    return decodeURIComponent(m[1])
+  } catch {
+    return null
+  }
 }
 
 export function resolveCellRef(model: GraphModel, ref: string): Cell | null {

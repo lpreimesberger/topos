@@ -37,7 +37,7 @@
     {/each}
   </nav>
   <span class="grow"></span>
-  <span class="chip {sig.tone}">{sig.tone === 'ok' ? '● ' : ''}{sig.text}</span>
+  <span class="chip {sig.tone}" title="Reported by binaric when the graph was exported. Topos displays it and does not re-verify signatures.">{sig.tone === 'ok' ? '● ' : ''}{sig.text}</span>
   {#if counts}<span class="chip">{counts}</span>{/if}
   <button class="chip open" onclick={() => input.click()}>OPEN GRAPH</button>
   <input
