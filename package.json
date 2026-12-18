@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.app.json",
     "test": "vitest run",
-    "sample": "mkdir -p public/samples && binaric bundle inspect bhttpd-0.1+1.bnr --graph-json > public/samples/bhttpd.graph.json"
+    "sample": "mkdir -p public/samples && binaric bundle inspect bhttpd-0.1+1.bnr --graph-json > public/samples/bhttpd.graph.json",
+    "sample:big": "node scripts/synthetic.mjs public/samples/synthetic-3000.graph.json 3000"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
