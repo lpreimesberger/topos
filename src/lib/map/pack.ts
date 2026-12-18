@@ -2,7 +2,7 @@ import type { Territory, TerritoryKind, TerritoryMap } from './territories'
 
 /** World units. At zoom 1 one pitch fits a labelled hex. */
 export const PITCH_X = 132
-export const PITCH_Y = 72
+export const PITCH_Y = 96
 export const HEAD = 40       // territory header (label, count)
 export const PAD = 24        // inner padding
 export const DEPTH_GAP = 16  // extra space between depth groups
@@ -53,6 +53,32 @@ function measure(t: Territory) {
     w: PAD * 2 + cols * PITCH_X,
     h: HEAD + PAD + lines * PITCH_Y + Math.max(0, t.rows.length - 1) * DEPTH_GAP,
   }
+}
+
+const inside = (x: number, y: number, r: { x: number; y: number; w: number; h: number }) =>
+  x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h
+
+/** The visible (outside every territory) point on the path nearest its middle, so counts never float inside a wall. */
+function labelPoint(points: [number, number][], rects: PlacedTerritory[], fallback: [number, number]): [number, number] {
+  const samples: [number, number][] = []
+  for (let i = 0; i < points.length - 1; i++) {
+    const [x1, y1] = points[i]
+    const [x2, y2] = points[i + 1]
+    for (let s = 0; s < 24; s++) samples.push([x1 + ((x2 - x1) * s) / 24, y1 + ((y2 - y1) * s) / 24])
+  }
+  samples.push(points[points.length - 1])
+  const mid = (samples.length - 1) / 2
+  let best: [number, number] | null = null
+  let bestD = Infinity
+  samples.forEach((p, i) => {
+    if (rects.some((r) => inside(p[0], p[1], r))) return
+    const d = Math.abs(i - mid)
+    if (d < bestD) {
+      bestD = d
+      best = p
+    }
+  })
+  return best ?? fallback
 }
 
 /** Shelf-pack territories in order; cells sit in centred lines, one depth group after another. */
@@ -106,7 +132,7 @@ export function packTerritories(tm: TerritoryMap): MapLayout {
     const by = b.y + b.h / 2
     const mx = (ax + bx) / 2
     const points: [number, number][] = ay === by ? [[ax, ay], [bx, by]] : [[ax, ay], [mx, ay], [mx, by], [bx, by]]
-    return { ...c, points, label: [mx, (ay + by) / 2] }
+    return { ...c, points, label: labelPoint(points, territories, [mx, (ay + by) / 2]) }
   })
 
   return {

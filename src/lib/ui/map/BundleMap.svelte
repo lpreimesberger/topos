@@ -216,8 +216,9 @@
     const c = app.model!.byId.get(p.id)!
     const sealed = c.tier === 'sealed'
     const focus = c.id === app.focusId
-    const s = Math.min(1, cam.k)
-    const w = sealed ? PLATE.w * s : 2 * (focus ? HEX_R.focus : HEX_R.cell) * s
+    // Map glyphs are smaller than the neighbourhood's so the focus tag fits inside one row pitch.
+    const s = Math.min(1, cam.k) * 0.8
+    const w = sealed ? PLATE.w * s : 2 * HEX_R.cell * s
     const maxChars = Math.max(4, Math.floor((PITCH_X * cam.k) / 7.5))
     const label = c.name.length > maxChars ? `${c.name.slice(0, maxChars - 1)}…` : c.name
     return {

@@ -22,7 +22,7 @@ export function readColors(el: Element): MapColors {
   const f = FALLBACK_COLORS
   const dash = v('--tp-edge-seal-dash', '4 4').split(/[\s,]+/).map(Number).filter((n) => Number.isFinite(n))
   return {
-    bg: v('--tp-stage-bg', f.bg), panel: v('--tp-panel', f.panel), wall: v('--tp-divider', f.wall),
+    bg: v('--tp-bg', f.bg), panel: v('--tp-panel', f.panel), wall: v('--tp-divider', f.wall),
     text: v('--tp-text', f.text), text2: v('--tp-text-2', f.text2), muted: v('--tp-text-muted', f.muted),
     decor: v('--tp-decor', f.decor), cell: v('--tp-cell', f.cell), distant: v('--tp-cell-distant', f.distant),
     focus: v('--tp-focus', f.focus), call: v('--tp-call', f.call), sealed: v('--tp-sealed', f.sealed),
@@ -85,15 +85,21 @@ export function drawMap(ctx: CanvasRenderingContext2D, layout: MapLayout, model:
   const px = 1 / cam.k // one screen pixel in world units
   const dim = (id: string) => (s.highlight && !s.highlight.has(id) ? 0.22 : 1)
 
+  // Conduits touching these territories are drawn in full; in a busy map the rest fade back.
+  const focusTerritory = s.focusId ? (layout.cellById.get(s.focusId)?.territory ?? null) : null
+  const activeT = new Set([s.hoverTerritory, s.cursorTerritory, focusTerritory].filter((k): k is string => !!k))
+  const busy = layout.conduits.length > 12
+  const lit = (c: { from: string; to: string }) => !busy || activeT.has(c.from) || activeT.has(c.to)
+
   ctx.save()
-  ctx.fillStyle = col.bg
-  ctx.fillRect(0, 0, s.vw, s.vh)
+  // Transparent: the stage's CSS background (a gradient token) shows through.
+  ctx.clearRect(0, 0, s.vw, s.vh)
   ctx.translate(cam.tx, cam.ty)
   ctx.scale(cam.k, cam.k)
 
   // 1. Conduits (under the walls, so they show only in the gaps).
-  ctx.globalAlpha = s.highlight ? 0.3 : 0.85
   for (const c of layout.conduits) {
+    ctx.globalAlpha = s.highlight ? 0.3 : lit(c) ? 0.85 : 0.12
     ctx.strokeStyle = c.sealed ? col.sealed : col.call
     ctx.lineWidth = Math.min(8, 1 + Math.log2(c.count)) * px
     ctx.setLineDash(c.sealed ? col.sealDash.map((d) => d * px) : [])
@@ -231,6 +237,7 @@ export function drawMap(ctx: CanvasRenderingContext2D, layout: MapLayout, model:
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   for (const c of layout.conduits) {
+    if (!lit(c)) continue
     const [x, y] = c.label
     if (x < view.x || x > view.x + view.w || y < view.y || y > view.y + view.h) continue
     const text = String(c.count)

@@ -42,7 +42,7 @@ Code: `src/lib/map/territories.ts`, pure TS, no UI.
 
 ## 2. Layout (world coordinates)
 
-- Each cell has a pitch of 132 × 72 world units. At zoom 1 that fits a labelled hex.
+- Each cell has a pitch of 132 × 96 world units. At zoom 1 that fits a labelled hex.
 - A territory's width in columns is `clamp(ceil(sqrt(2n)), 3, 200)`, which keeps even a 3,000-cell territory landscape. A depth row longer than that wraps onto more lines, and depth groups are separated by an extra 16 units. Every territory has a 40-unit header and 24-unit padding.
 - Territories are shelf-packed in order with 64-unit gaps. The shelf width targets a landscape aspect (`sqrt(total area × 1.6)`, but never narrower than the widest territory).
 - Conduits run as orthogonal elbows between territory centres. They're drawn under the territory fills, so they show only in the gaps. The count label sits at the conduit's midpoint and is drawn on top.

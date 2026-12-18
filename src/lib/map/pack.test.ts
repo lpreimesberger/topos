@@ -48,6 +48,13 @@ describe('packTerritories', () => {
       expect(c.label).toHaveLength(2)
     }
   })
+  it('puts conduit counts in the gaps, not inside a territory', () => {
+    for (const c of layout.conduits) {
+      const [x, y] = c.label
+      const covered = layout.territories.some((t) => x >= t.x && x <= t.x + t.w && y >= t.y && y <= t.y + t.h)
+      expect(covered).toBe(false)
+    }
+  })
   it('handles an empty bundle', () => {
     const empty = packTerritories(buildTerritories(tinyModel([])))
     expect([empty.width, empty.height, empty.cells.length]).toEqual([0, 0, 0])
