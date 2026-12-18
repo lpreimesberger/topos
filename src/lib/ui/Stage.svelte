@@ -10,6 +10,13 @@
   let width = $state(620)
   let height = $state(620)
   let svg: SVGSVGElement | undefined = $state()
+  // Suppress the refocus glide until the real size has been measured and rendered once.
+  let ready = $state(false)
+  $effect(() => {
+    if (ready || width === 620 || width === 0) return
+    const id = requestAnimationFrame(() => (ready = true))
+    return () => cancelAnimationFrame(id)
+  })
 
   const hood = $derived(app.model && app.focusId ? neighborhood(app.model, app.focusId, app.hops) : null)
   const lay = $derived(hood ? layoutHood(hood, width, height) : null)
@@ -34,7 +41,7 @@
   }
 </script>
 
-<section class="stage" bind:clientWidth={width} bind:clientHeight={height} aria-label="Neighbourhood graph">
+<section class="stage" class:ready bind:clientWidth={width} bind:clientHeight={height} aria-label="Neighbourhood graph">
   <header class="ghead label">
     Neighbourhood · <b>{app.hops}-hop</b> · centred on {hood?.focus.name}
     <button class="hops" aria-pressed={app.hops === 2} onclick={() => (app.hops = app.hops === 2 ? 1 : 2)}>
@@ -100,6 +107,7 @@
 <style>
   .stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--tp-stage-bg); }
   svg { position: absolute; inset: 0; display: block; }
+  .stage:not(.ready) :global(.node), .stage:not(.ready) :global(.tab) { transition: none; }
   .ghead { position: absolute; left: var(--tp-space-5); top: var(--tp-space-4); z-index: 1; display: flex; gap: var(--tp-space-3); align-items: center; }
   .ghead b { color: var(--tp-focus); font-weight: 600; }
   .hops { margin-left: var(--tp-space-4); padding: 2px 8px; border: var(--tp-line) solid var(--tp-control-border); border-radius: var(--tp-radius); color: var(--tp-text-2); letter-spacing: inherit; text-transform: inherit; }

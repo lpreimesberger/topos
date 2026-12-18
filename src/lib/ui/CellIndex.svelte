@@ -95,6 +95,10 @@
   .row[aria-current='true'] { background: var(--tp-selected); color: var(--tp-focus); box-shadow: inset 2px 0 0 var(--tp-focus); }
   .row.sealed { color: var(--tp-sealed); }
   .br { color: var(--tp-bedrock); }
-  .name { overflow: hidden; text-overflow: ellipsis; }
-  .hint { margin-left: auto; font-size: var(--tp-fs-xs); color: var(--tp-text-muted); }
+  .name { flex: 0 0 auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .hint {
+    flex: 0 1 auto; min-width: 0; margin-left: auto; padding-left: var(--tp-space-3);
+    overflow: hidden; text-overflow: ellipsis;
+    font-size: var(--tp-fs-xs); color: var(--tp-text-muted);
+  }
 </style>

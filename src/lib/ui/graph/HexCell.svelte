@@ -41,7 +41,7 @@
       <rect x="-44" y="0" width="88" height="18" rx="3" />
       <text y="13" text-anchor="middle">ACTIVE CELL</text>
     </g>
-  {:else}
+  {:else if !node.compact}
     <text class="sub" y={r + 29} text-anchor="middle">{node.sub}{node.stub ? ` · +${node.stub}` : ''}</text>
   {/if}
 </g>

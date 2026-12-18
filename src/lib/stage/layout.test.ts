@@ -37,4 +37,11 @@ describe('layoutHood', () => {
     expect(l.nodes.find((n) => n.label === 'handle_plain')?.kind).toBe('distant')
     expect(l.nodes.find((n) => n.kind === 'bedrock')?.sub).toMatch(/^RUNTIME · /)
   })
+  it('shrinks hop-1 cells to compact hexes in dense columns', () => {
+    const dense = lay('plain_send_file').nodes.filter((n) => n.column === 'callees')
+    expect(dense).toHaveLength(7)
+    for (const n of dense) expect(n).toMatchObject({ compact: true, w: 40, h: 40 })
+    const sparse = lay('plain_stream_file').nodes.find((n) => n.column === 'callers')!
+    expect(sparse).toMatchObject({ compact: false, w: 56 })
+  })
 })

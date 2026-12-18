@@ -14,6 +14,7 @@
   function makeState(c: Cell, deco: boolean) {
     const extensions = [
       lineNumbers(),
+      EditorView.lineWrapping,
       EditorState.readOnly.of(true),
       EditorView.editable.of(false),
       sexprLanguage,
