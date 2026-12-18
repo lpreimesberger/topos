@@ -2114,7 +2114,7 @@ describe('BundleMap', () => {
   {#if layout && layout.cells.length === 0}
     <div class="empty label">This graph has no cells</div>
   {:else if layout}
-    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_interactive_element_to_noninteractive_role -->
     <canvas bind:this={canvas} tabindex="0" role="img" aria-label="Bundle map: {layout.cells.length} cells in {layout.territories.length} territories" style="width: {width}px; height: {height}px"></canvas>
 
     {#if overlay}
