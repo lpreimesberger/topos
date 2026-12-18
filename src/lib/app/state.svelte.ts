@@ -35,12 +35,16 @@ class AppState {
     const ref = parseHash(location.hash)
     const cell = (ref ? resolveCellRef(m, ref) : null) ?? m.entry ?? m.cells[0] ?? null
     this.focusId = cell?.id ?? null
+    // Canonicalise bare-name, legacy or stale links to name@hash in place (no new history entry).
+    if (ref && cell && location.hash !== cellHash(cell)) {
+      history.replaceState(history.state, '', cellHash(cell))
+    }
   }
 
   go(cellId: string) {
     const c = this.model?.byId.get(cellId)
     if (!c) return
-    const next = cellHash(c.name)
+    const next = cellHash(c)
     if (location.hash !== next) {
       const depth = ((history.state as { toposDepth?: number } | null)?.toposDepth ?? 0) + 1
       history.pushState({ toposDepth: depth }, '', next)
