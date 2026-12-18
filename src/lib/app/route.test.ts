@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { cellHash, parseHash, resolveCellRef } from './route'
+import { parseRoute, routeHash } from './route'
 import { buildModel } from '../graph/model'
 import { cellByName, fixtureModel } from '../../test/fixture'
 
@@ -47,5 +48,22 @@ describe('route', () => {
     })
     expect(resolveCellRef(dup, parseHash(cellHash(b))!)?.hash).toBe(b.hash)
     expect(resolveCellRef(dup, parseHash(cellHash(a))!)?.hash).toBe(a.hash)
+  })
+})
+
+describe('routes with a stage mode', () => {
+  const cell = { name: 'prims/cut', hash: 'abcdef0123456789ff' }
+  it('writes hood and map routes', () => {
+    expect(routeHash('hood', cell)).toBe('#/cell/prims%2Fcut@abcdef012345')
+    expect(routeHash('map', cell)).toBe('#/map/prims%2Fcut@abcdef012345')
+    expect(routeHash('map', null)).toBe('#/map')
+  })
+  it('parses the mode and the ref', () => {
+    expect(parseRoute('#/map/prims%2Fcut@abcdef012345')).toEqual({ mode: 'map', ref: { name: 'prims/cut', hash: 'abcdef012345' } })
+    expect(parseRoute('#/cell/x')).toEqual({ mode: 'hood', ref: { name: 'x', hash: null } })
+    expect(parseRoute('#/map')).toEqual({ mode: 'map', ref: null })
+    expect(parseRoute('#/cell')).toBeNull()
+    expect(parseRoute('#/elsewhere')).toBeNull()
+    expect(parseRoute('#/map/%E0%A4%A')).toBeNull()
   })
 })

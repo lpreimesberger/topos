@@ -1,12 +1,13 @@
 import { buildModel, type GraphModel } from '../graph/model'
 import { GraphLoadError, parseGraph } from '../graph/load'
-import { cellHash, parseHash, resolveCellRef } from './route'
+import { parseRoute, resolveCellRef, routeHash, type StageMode } from './route'
 
 export type InspectorTab = 'readout' | 'sexpr' | 'ports' | 'regions'
 
 class AppState {
   model = $state.raw<GraphModel | null>(null)
   focusId = $state<string | null>(null)
+  mode = $state<StageMode>('hood')
   hops = $state<1 | 2>(2)
   error = $state<string | null>(null)
   sourceLabel = $state('')
@@ -32,24 +33,35 @@ class AppState {
   syncFromHash() {
     const m = this.model
     if (!m) return
-    const ref = parseHash(location.hash)
-    const cell = (ref ? resolveCellRef(m, ref) : null) ?? m.entry ?? m.cells[0] ?? null
+    const route = parseRoute(location.hash)
+    this.mode = route?.mode ?? 'hood'
+    const cell = (route?.ref ? resolveCellRef(m, route.ref) : null) ?? m.entry ?? m.cells[0] ?? null
     this.focusId = cell?.id ?? null
     // Canonicalise bare-name, legacy or stale links to name@hash in place (no new history entry).
-    if (ref && cell && location.hash !== cellHash(cell)) {
-      history.replaceState(history.state, '', cellHash(cell))
+    if (route?.ref && cell) {
+      const canon = routeHash(this.mode, cell)
+      if (location.hash !== canon) history.replaceState(history.state, '', canon)
     }
   }
 
-  go(cellId: string) {
-    const c = this.model?.byId.get(cellId)
-    if (!c) return
-    const next = cellHash(c)
+  private navigate(next: string) {
     if (location.hash !== next) {
       const depth = ((history.state as { toposDepth?: number } | null)?.toposDepth ?? 0) + 1
       history.pushState({ toposDepth: depth }, '', next)
     }
     this.syncFromHash()
+  }
+
+  /** Focus a cell. Keeps the current stage mode unless `mode` is given. */
+  go(cellId: string, mode: StageMode = this.mode) {
+    const c = this.model?.byId.get(cellId)
+    if (!c) return
+    this.navigate(routeHash(mode, c))
+  }
+
+  setMode(mode: StageMode) {
+    if (!this.model) return
+    this.navigate(routeHash(mode, this.focus))
   }
 
   /** Back within Topos only; never navigates out of the app. */
