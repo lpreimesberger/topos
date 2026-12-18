@@ -1,0 +1,63 @@
+/* ==========================================================================
+   TOPOS · ALTERNATE THEME · PHOSPHOR (future, not active)
+   Monochrome amber terminal FUI. Layout is identical to Astrogation; this file
+   ONLY overrides semantic --tp-* tokens. Concept: ../concepts/theme-study-2026-12-18.html (section C).
+   Activate with <html data-theme="phosphor">.
+
+   Phosphor is single-hue, so meaning MUST come from shape/texture (MASTER.md §5):
+   sealed = hatched fill + double border, linear = dotted underline, focus = solid fill.
+   ========================================================================== */
+[data-theme="phosphor"] {
+  color-scheme: dark;
+
+  --tp-bg:              #0B0703;
+  --tp-bar:             #0B0703;
+  --tp-panel:           #0B0703;
+  --tp-raised:          #160E05;
+  --tp-selected:        #FFB238;           /* inverted selection */
+  --tp-divider:         #4A3210;
+  --tp-control-border:  #6B4815;
+  --tp-stage-bg:        radial-gradient(ellipse at 55% 50%, #1A1005 0, #0B0703 70%);
+
+  --tp-text:            #FFB238;           /* 11.2:1 */
+  --tp-text-2:          #C48A30;           /* 6.7:1 */
+  --tp-text-muted:      #A87528;           /* 5.0:1 */
+  --tp-decor:           #4A3210;
+
+  --tp-focus:           #FFD58A;
+  --tp-on-focus:        #0B0703;
+  --tp-cell:            #FFB238;
+  --tp-cell-distant:    #4A3210;
+  --tp-call:            #C48A30;
+  --tp-sealed:          #C48A30;
+  --tp-sealed-strong:   #C48A30;
+  --tp-sealed-plate-0:  #0B0703;
+  --tp-sealed-plate-1:  #0B0703;
+  --tp-bedrock:         #C48A30;
+  --tp-linear:          #FFD58A;
+  --tp-ok:              #FFB238;
+  --tp-warn:            #FFD58A;
+  --tp-danger:          #FFD58A;           /* + shape: blinking-free ▲ marker */
+  --tp-hole:            #FFD58A;
+
+  --tp-ring:            #1C1206;
+  --tp-edge-seal-dash:  1 4;
+  --tp-glow:            0 0 8px rgb(255 178 56 / 0.45);
+
+  --tp-sx-text:         #C48A30;
+  --tp-sx-keyword:      #FFD58A;
+  --tp-sx-var:          #FFB238;
+  --tp-sx-comment:      #A87528;
+  --tp-sx-cap:          #FFD58A;
+  --tp-sx-string:       #E8C27A;
+  --tp-sx-number:       #FFB238;
+  --tp-sx-effect:       #FFD58A;
+  --tp-sx-region-band:  rgb(255 178 56 / 0.06);
+  --tp-sx-region-rule:  #FFB238;
+
+  --tp-font-ui:   "IBM Plex Mono", ui-monospace, monospace;
+  --tp-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* theme-only flourish; components read this to toggle the scanline overlay */
+  --tp-scanlines: 1;
+}

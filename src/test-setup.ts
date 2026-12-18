@@ -1,0 +1,13 @@
+import '@testing-library/jest-dom/vitest'
+import { cleanup } from '@testing-library/svelte'
+import { afterEach } from 'vitest'
+
+// vitest globals are off, so testing-library cannot auto-clean between tests.
+afterEach(() => cleanup())
+
+// jsdom has no ResizeObserver; Svelte's bind:clientWidth needs one.
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+} as unknown as typeof ResizeObserver

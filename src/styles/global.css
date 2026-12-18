@@ -1,0 +1,25 @@
+@import '../../design-system/topos/tokens.css';
+@import '../../design-system/topos/themes/phosphor.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body {
+  background: var(--tp-bg);
+  color: var(--tp-text);
+  font: var(--tp-fs-md)/1.45 var(--tp-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--tp-focus); outline-offset: 2px; }
+.mono { font-family: var(--tp-font-mono); }
+.label {
+  font-family: var(--tp-font-mono);
+  font-size: var(--tp-fs-xs);
+  letter-spacing: var(--tp-tracking-label);
+  text-transform: uppercase;
+  color: var(--tp-text-muted);
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}

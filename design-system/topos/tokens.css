@@ -1,0 +1,123 @@
+/* ==========================================================================
+   TOPOS · DESIGN TOKENS · v1.1 · SEALED 2026-12-18
+   Theme: Astrogation (default). See MASTER.md. Do not edit without explicit
+   user approval; re-seal with `sha256sum design-system/topos/{MASTER.md,tokens.css} > design-system/topos/SEAL.sha256`.
+
+   Contract: components use ONLY semantic tokens (--tp-*) never primitives or raw hex.
+   Alternate themes (themes/*.css) override the semantic layer under [data-theme].
+   ========================================================================== */
+
+/* === PRIMITIVES (Astrogation) — reference only, never used by components === */
+:root {
+  --ast-void-0:   #05090E;  /* app background */
+  --ast-void-1:   #070C13;  /* bars */
+  --ast-void-2:   #060B11;  /* rails / inspector */
+  --ast-void-3:   #0A1520;  /* raised / hover */
+  --ast-void-4:   #0D2433;  /* selected row */
+  --ast-line-0:   #12324A;  /* hop rings, grid */
+  --ast-line-1:   #15283A;  /* panel dividers */
+  --ast-line-2:   #1F3A50;  /* control borders */
+  --ast-ice-0:    #CFE3EE;  /* primary text  15.1:1 */
+  --ast-ice-1:    #9FB7C6;  /* secondary text 9.6:1 */
+  --ast-ice-2:    #7891A3;  /* muted text     6.1:1 */
+  --ast-ice-3:    #5B768A;  /* decorative / non-text only (4.2:1) */
+  --ast-cyan:     #3BE0FF;
+  --ast-amber:    #FFB547;
+  --ast-coral:    #FF8A95;
+  --ast-red:      #FF5A6A;
+  --ast-violet:   #C59BFF;
+  --ast-green:    #5BF0A8;
+  --ast-mint:     #7FE3B0;
+  --ast-gunmetal-0: #1A222B;
+  --ast-gunmetal-1: #0C1117;
+}
+
+/* === SEMANTIC (default theme) === */
+:root,
+[data-theme="astrogation"] {
+  color-scheme: dark;
+
+  /* surfaces */
+  --tp-bg:              var(--ast-void-0);
+  --tp-bar:             var(--ast-void-1);
+  --tp-panel:           var(--ast-void-2);
+  --tp-raised:          var(--ast-void-3);
+  --tp-selected:        var(--ast-void-4);
+  --tp-divider:         var(--ast-line-1);
+  --tp-control-border:  var(--ast-line-2);
+  --tp-stage-bg:        radial-gradient(circle at 58% 50%, #0A1824 0, var(--ast-void-0) 62%);
+
+  /* text */
+  --tp-text:            var(--ast-ice-0);
+  --tp-text-2:          var(--ast-ice-1);
+  --tp-text-muted:      var(--ast-ice-2);
+  --tp-decor:           var(--ast-ice-3);   /* never for text */
+
+  /* meaning */
+  --tp-focus:           var(--ast-cyan);    /* active cell, selection, focus ring */
+  --tp-on-focus:        var(--ast-void-0);
+  --tp-cell:            var(--ast-cyan);    /* white-box (editable) cell stroke */
+  --tp-cell-distant:    #2A4A60;            /* hop >= 2 / sibling context */
+  --tp-call:            var(--ast-amber);   /* call edges, effects */
+  --tp-sealed:          var(--ast-coral);   /* sealed cell text / edges */
+  --tp-sealed-strong:   var(--ast-red);     /* sealed badge stroke */
+  --tp-sealed-plate-0:  var(--ast-gunmetal-0);
+  --tp-sealed-plate-1:  var(--ast-gunmetal-1);
+  --tp-bedrock:         var(--ast-ice-1);   /* runtime contracts: neutral, not alarming */
+  --tp-linear:          var(--ast-violet);  /* linear values: cap, buf */
+  --tp-ok:              var(--ast-green);   /* signature verified, READ-ONLY badge */
+  --tp-warn:            var(--ast-amber);
+  --tp-danger:          var(--ast-red);     /* errors, signature failure */
+  --tp-hole:            var(--ast-amber);   /* ?hole slots (editor) */
+
+  /* graph */
+  --tp-ring:            var(--ast-line-0);
+  --tp-edge-call-w:     1.5px;
+  --tp-edge-seal-dash:  4 4;
+  --tp-glow:            0 0 8px rgb(59 224 255 / 0.35); /* focus cell ONLY */
+
+  /* readout (s-expr) syntax */
+  --tp-sx-text:         var(--ast-ice-1);
+  --tp-sx-keyword:      var(--ast-cyan);
+  --tp-sx-var:          var(--ast-ice-0);
+  --tp-sx-comment:      #6E8798;            /* 5.3:1 */
+  --tp-sx-cap:          var(--ast-violet);
+  --tp-sx-string:       var(--ast-mint);
+  --tp-sx-number:       var(--ast-amber);
+  --tp-sx-effect:       var(--ast-coral);
+  --tp-sx-region-band:  rgb(59 224 255 / 0.08);
+  --tp-sx-region-rule:  var(--ast-cyan);
+
+  /* type */
+  --tp-font-ui:   "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  --tp-font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  --tp-fs-2xs: 10px;   /* labels in SVG graph only */
+  --tp-fs-xs:  11px;   /* section labels, status bar */
+  --tp-fs-sm:  12px;   /* rail rows, readout code */
+  --tp-fs-md:  13px;   /* default UI */
+  --tp-fs-lg:  17px;   /* inspector title */
+  --tp-tracking-label: 0.12em;
+  --tp-lh-code: 1.6;
+
+  /* space / shape (density 8: dense) */
+  --tp-space-1: 2px;  --tp-space-2: 4px;  --tp-space-3: 8px;
+  --tp-space-4: 12px; --tp-space-5: 16px; --tp-space-6: 24px; --tp-space-7: 32px;
+  --tp-radius-sm: 2px; --tp-radius: 3px; --tp-radius-lg: 6px;
+  --tp-line: 1px;
+
+  /* shell */
+  --tp-topbar-h: 48px;
+  --tp-status-h: 30px;
+  --tp-rail-w: 220px;
+  --tp-inspector-w: 360px;
+
+  /* motion */
+  --tp-dur-fast: 120ms;
+  --tp-dur: 200ms;
+  --tp-dur-refocus: 320ms;   /* graph re-centre on new focus */
+  --tp-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --tp-dur-fast: 0ms; --tp-dur: 0ms; --tp-dur-refocus: 0ms; }
+}
