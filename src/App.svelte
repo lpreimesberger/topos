@@ -44,6 +44,7 @@
     if (e.metaKey || e.ctrlKey || e.altKey) return
     if (e.key === '[') app.back()
     else if (e.key === ']') history.forward()
+    else if (e.key === 'm') app.setMode(app.mode === 'map' ? 'hood' : 'map')
     else if (e.key === '/') {
       e.preventDefault()
       document.getElementById('cell-search')?.focus()

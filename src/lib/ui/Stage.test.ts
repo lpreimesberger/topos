@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeEach } from 'vitest'
-import { render, screen } from '@testing-library/svelte'
+import { fireEvent, render, screen } from '@testing-library/svelte'
 import Stage from './Stage.svelte'
 import { app } from '../app/state.svelte'
 import { fixtureText } from '../../test/fixture'
@@ -21,5 +21,18 @@ describe('Stage', () => {
     app.syncFromHash()
     render(Stage)
     expect(screen.getByRole('button', { name: /prims\/contains, sealed/ })).toBeInTheDocument()
+  })
+  it('switches to the bundle map and back with the mode bar', async () => {
+    render(Stage)
+    const hood = screen.getByRole('button', { name: 'Neighbourhood' })
+    const map = screen.getByRole('button', { name: 'Bundle map' })
+    expect(hood).toHaveAttribute('aria-pressed', 'true')
+    await fireEvent.click(map)
+    expect(app.mode).toBe('map')
+    expect(location.hash.startsWith('#/map/plain_stream_file@')).toBe(true)
+    expect(map).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('region', { name: 'Bundle map' })).toBeInTheDocument()
+    await fireEvent.click(hood)
+    expect(location.hash.startsWith('#/cell/plain_stream_file@')).toBe(true)
   })
 })
