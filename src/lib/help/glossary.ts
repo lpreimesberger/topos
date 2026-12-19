@@ -69,7 +69,7 @@ export const EFFECTS: Record<string, string> = {
   net: 'network sockets',
   crypto: 'keys, signing, encryption, randomness',
   hw: 'hardware: pins, buses, display',
-  raw: 'low-level host access',
+  raw: 'raw hardware access, below the hw contracts',
   sched: 'concurrent tasks and channels',
   proc: 'child processes',
   env: 'environment variables',

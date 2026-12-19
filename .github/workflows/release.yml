@@ -1,0 +1,139 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
+#
+# Release build. Topos is a static site that reads graph JSON at runtime, so one
+# build serves every bundle. What can break it is the compiler changing that
+# JSON, so each build is tested against the newest binaric release and named
+# after both: build-<topos sha>-binaric-<tag>.
+#
+# Runs when:
+#   - main moves (push)
+#   - binaric publishes a release: hourly poll (no setup in the compiler repo),
+#     or instantly if the compiler's release workflow sends a
+#     repository_dispatch of type "binaric-release" with {"tag": "<tag>"}
+#   - someone runs it by hand, optionally pinning a binaric tag
+# A run whose build name already exists as a release does nothing, so the
+# hourly poll costs a few seconds when nothing changed.
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [binaric-release]
+  workflow_dispatch:
+    inputs:
+      binaric_tag:
+        description: 'binaric release tag to test against (default: newest)'
+        required: false
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  COMPILER_REPO: lpreimesberger/binaric
+  COMPILER_ASSET: binaric-x86_64-unknown-linux-gnu.tar.gz
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick the compiler release and the build name
+        id: pick
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PINNED: ${{ inputs.binaric_tag || github.event.client_payload.tag }}
+        run: |
+          set -euo pipefail
+          tag="${PINNED:-$(gh api "repos/$COMPILER_REPO/releases?per_page=1" --jq '.[0].tag_name')}"
+          [ -n "$tag" ] || { echo "::error::No binaric release found"; exit 1; }
+          name="build-$(git rev-parse --short=8 HEAD)-binaric-$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          if gh release view "$name" >/dev/null 2>&1; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "$name already released; nothing to do." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.pick.outputs.skip == 'false'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.pick.outputs.skip == 'false'
+        run: npm ci
+
+      - name: Install binaric ${{ steps.pick.outputs.tag }}
+        if: steps.pick.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.pick.outputs.tag }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/binaric"
+          gh release download "$TAG" -R "$COMPILER_REPO" -p "$COMPILER_ASSET" -p '*.bnr' -D "$dir"
+          tar xzf "$dir/$COMPILER_ASSET" -C "$dir"
+          echo "$dir" >> "$GITHUB_PATH"
+
+      - name: Export graphs with this compiler
+        if: steps.pick.outputs.skip == 'false'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/graphs"
+          mkdir -p "$out"
+          shopt -s nullglob
+          for f in fixtures/bnr/*.bnr "$RUNNER_TEMP"/binaric/*.bnr; do
+            base="$(basename "$f" .bnr)"
+            binaric bundle inspect "$f" --graph-json > "$out/$base.graph.json"
+            echo "exported $base"
+          done
+
+      - name: Type check
+        if: steps.pick.outputs.skip == 'false'
+        run: npm run check
+
+      - name: Test (unit tests plus the compiler contract)
+        if: steps.pick.outputs.skip == 'false'
+        env:
+          TOPOS_GRAPHS_DIR: ${{ runner.temp }}/graphs
+        run: npx vitest run
+
+      - name: Build
+        if: steps.pick.outputs.skip == 'false'
+        env:
+          NAME: ${{ steps.pick.outputs.name }}
+          TAG: ${{ steps.pick.outputs.tag }}
+        run: |
+          set -euo pipefail
+          npm run build
+          printf '{"build":"%s","topos_commit":"%s","binaric":"%s","schema_version":1,"built_at":"%s"}\n' \
+            "$NAME" "$GITHUB_SHA" "$TAG" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > dist/build-info.json
+          tar czf "$NAME.tar.gz" -C dist .
+          sha256sum "$NAME.tar.gz" > "$NAME.tar.gz.sha256"
+
+      - name: Publish release
+        if: steps.pick.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NAME: ${{ steps.pick.outputs.name }}
+          TAG: ${{ steps.pick.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release create "$NAME" "$NAME.tar.gz" "$NAME.tar.gz.sha256" \
+            --target "$GITHUB_SHA" \
+            --title "Topos ${GITHUB_SHA::8} · binaric $TAG" \
+            --notes "Static build of Topos at ${GITHUB_SHA::8}, tested against binaric [$TAG](https://github.com/$COMPILER_REPO/releases/tag/$TAG). Unpack and serve the folder from any static host; open a graph with \`?graph=<url>\`. Triggered by: ${{ github.event_name }}."
+          echo "Released $NAME" >> "$GITHUB_STEP_SUMMARY"
