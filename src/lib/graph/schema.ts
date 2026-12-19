@@ -60,7 +60,11 @@ export interface RegionGraphJson {
 export interface CellOrigin {
   kind: 'package'; package: string; seq: number; author_fingerprint: string
   bundle_id: string; license: string; imported_root?: string; mirror_url?: string
+  /** Added in binaric 0.1+9. Absent in older exports. */
+  verification?: Verification
+  trusted?: boolean
 }
+export type Verification = 'verified' | 'unverified' | 'invalid'
 export interface DebugVarNames {
   region_args?: Record<string, string>
   node_outputs?: Record<string, string>
@@ -94,6 +98,8 @@ export interface BundleGraphMeta {
   hash_version: number
   file_bytes: number
   signature_status: string
+  /** Added in binaric 0.1+9; omitted when null. */
+  provenance_status?: 'none' | 'verified' | 'unverified' | 'invalid'
   signers?: BundleSignerJson[]
   meta?: string | null
   sidecars_present: string[]

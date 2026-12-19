@@ -13,6 +13,7 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
   import { drawMap, readColors } from '../../map/draw'
   import { nearestInDirection, type Dir } from '../../stage/nav'
   import { HEX_R, PLATE, type LaidNode } from '../../stage/layout'
+  import { packageSub, provenanceFlag } from '../../graph/model'
   import HexCell from '../graph/HexCell.svelte'
   import SealedPlate from '../graph/SealedPlate.svelte'
   import MapDock from './MapDock.svelte'
@@ -234,7 +235,8 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
       w,
       h: sealed ? PLATE.compactH * s : w,
       label,
-      sub: sealed ? (c.packageKey ?? 'sealed') : `depth ${tmap?.depth.get(c.id) ?? 0}`,
+      flag: sealed ? provenanceFlag(c) : null,
+      sub: sealed ? packageSub(c) : `depth ${tmap?.depth.get(c.id) ?? 0}`,
       title: c.name,
       cellId: c.id,
       isRoot: c.isRoot,

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
-import { bedrockBaseId, type Cell, type GraphModel } from '../graph/model'
+import { bedrockBaseId, provenanceFlag, type Cell, type GraphModel } from '../graph/model'
 import type { RegionGraphJson } from '../graph/schema'
 
 export interface RegionBand { regionId: number; role: string; glyph: string; fromLine: number; toLine: number; depth: number }
@@ -70,13 +70,15 @@ export function buildReadout(cell: Cell, model: GraphModel): Readout {
       } else if ((n.kind === 'call' || n.kind === 'spawn') && n.call_target) {
         const text = idx.slice(span.start_byte, span.end_byte)
         const m = CALL_TARGET.exec(text)
-        if (m && model.byId.has(n.call_target)) {
+        const target = model.byId.get(n.call_target)
+        const sealed = !!n.call_target_sealed || target?.tier === 'sealed'
+        if (m && target) {
           const from = idx.toChar(span.start_byte) + m.index + m[0].length - m[1].length
-          links.push({ from, to: from + m[1].length, targetId: n.call_target, sealed: !!n.call_target_sealed })
+          links.push({ from, to: from + m[1].length, targetId: n.call_target, sealed })
         }
-        if (n.call_target_sealed) {
-          const target = model.byId.get(n.call_target)
-          notes.push({ line: span.start_line, kind: 'sealed-call', text: `SEALED ${target?.packageKey ?? 'package'}` })
+        if (sealed) {
+          const flag = target ? provenanceFlag(target) : null
+          notes.push({ line: span.start_line, kind: 'sealed-call', text: `SEALED ${target?.packageKey ?? 'package'}${flag ? ` · ${flag}` : ''}` })
         }
       } else if (n.kind === 'theta') {
         const body = regionById.get(n.child_regions[0])

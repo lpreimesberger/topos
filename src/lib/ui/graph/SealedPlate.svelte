@@ -43,13 +43,13 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
   </g>
   {#if node.compact}
     <text class="name" x={x0 + 28} y="-1">{trunc(node.label, 11)}</text>
-    <text class="badge-text" x={x0 + 28} y="12">SEALED</text>
+    <text class="badge-text" class:warn={node.flag === 'UNVERIFIED'} class:danger={node.flag === 'INVALID'} x={x0 + 28} y="12">{node.flag ?? 'SEALED'}</text>
   {:else}
     <text class="name" x={x0 + 28} y={y0 + 20}>{trunc(node.label, 11)}</text>
     <text class="sub" x={x0 + 28} y={y0 + 34}>{trunc(node.sub, 14)}</text>
-    <g class="badge" transform="translate({x0 + 28},{y0 + 42})">
-      <rect width="52" height="15" rx="2" />
-      <text x="26" y="11" text-anchor="middle">SEALED</text>
+    <g class="badge" class:warn={node.flag === 'UNVERIFIED'} class:danger={node.flag === 'INVALID'} transform="translate({x0 + 28},{y0 + 42})">
+      <rect width={node.flag === 'UNVERIFIED' ? 78 : 52} height="15" rx="2" />
+      <text x={node.flag === 'UNVERIFIED' ? 39 : 26} y="11" text-anchor="middle">{node.flag ?? 'SEALED'}</text>
     </g>
   {/if}
 </g>
@@ -65,6 +65,10 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
   .sub { fill: var(--tp-text-muted); font: var(--tp-fs-2xs) var(--tp-font-mono); }
   .badge rect { fill: none; stroke: var(--tp-sealed-strong); }
   .badge text, .badge-text { fill: var(--tp-sealed); font: 9px var(--tp-font-mono); letter-spacing: 1px; }
+  .badge.warn rect { stroke: var(--tp-warn); }
+  .badge.warn text, .badge-text.warn { fill: var(--tp-warn); }
+  .badge.danger rect { stroke: var(--tp-danger); }
+  .badge.danger text, .badge-text.danger { fill: var(--tp-danger); }
   .node:hover .body, .node:focus-visible .body { stroke: var(--tp-focus); stroke-opacity: 1; stroke-width: 2; }
   /* Phosphor: sealed = hatched fill + double border (MASTER.md §8). */
   :global([data-theme='phosphor']) .hatch, :global([data-theme='phosphor']) .double { opacity: 1; }

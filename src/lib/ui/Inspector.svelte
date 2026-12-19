@@ -9,12 +9,14 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
   import PortsTab from './PortsTab.svelte'
   import RegionsTab from './RegionsTab.svelte'
   import Lock from './icons/Lock.svelte'
+  import { provenanceFlag } from '../graph/model'
 
   const cell = $derived(app.focus)
   const counts = $derived(cell ? opCounts(cell) : null)
   const linear = $derived(cell ? linearTypes(cell) : [])
   const effects = $derived(cell ? (cell.raw.derived_effects === null ? cell.raw.declared_effect_names : cell.raw.derived_effect_names) : [])
   const origin = $derived(cell?.raw.origin)
+  const flag = $derived(cell ? provenanceFlag(cell) : null)
   const TABS: { id: InspectorTab; label: string }[] = [
     { id: 'readout', label: 'READOUT' },
     { id: 'sexpr', label: 'S-EXPR' },
@@ -31,6 +33,7 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
       {#if origin}
         <div class="origin mono" data-hint="sealed">
           SEALED {origin.package}@{origin.seq} · {origin.license} · author {origin.author_fingerprint.slice(0, 12)}
+          {#if flag}<span class="flag {flag.toLowerCase()}" data-hint="provenance-{flag.toLowerCase()}">{flag}</span>{/if}
         </div>
       {/if}
       <div class="chips">
@@ -72,6 +75,9 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
   .title { margin: 0; font-size: var(--tp-fs-lg); font-weight: 500; color: var(--tp-focus); display: flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
   .meta { margin-top: 2px; font-size: var(--tp-fs-xs); color: var(--tp-text-muted); }
   .origin { margin-top: 4px; font-size: var(--tp-fs-xs); color: var(--tp-sealed); }
+  .flag { margin-left: 6px; padding: 0 5px; border: var(--tp-line) solid currentColor; border-radius: var(--tp-radius-sm); letter-spacing: .06em; }
+  .flag.unverified { color: var(--tp-warn); }
+  .flag.invalid { color: var(--tp-danger); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--tp-space-3); }
   .chip { font: var(--tp-fs-xs) var(--tp-font-mono); padding: 3px 8px; border: var(--tp-line) solid var(--tp-control-border); border-radius: var(--tp-radius); color: var(--tp-text-2); }
   .chip.eff { color: var(--tp-call); border-color: var(--tp-call); }

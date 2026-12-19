@@ -21,6 +21,8 @@ export const GLOSSARY: Record<string, HelpEntry> = {
   regions: { term: 'Regions', body: 'The nested blocks inside a cell: loop bodies, branches and match arms.' },
   ops: { term: 'Ops', body: 'Operations in the cell: each constant, primitive, call and block counts as one.' },
   loop: { term: 'Loop', body: 'This cell contains a θ (theta) loop.' },
+  'provenance-unverified': { term: 'Unverified', body: 'This library code says which package it came from, but binaric could not check that claim, usually because the bundle was built before signed package records. Treat it like your own code until it is rebuilt.' },
+  'provenance-invalid': { term: 'Invalid', body: 'This library code claims a package whose signature does not check out. The runtime refuses to run bundles like this.' },
   signature: { term: 'Signature', body: 'Reported by binaric when the graph was exported. Topos displays it and does not re-verify signatures.' },
   'bundle-counts': { term: 'Bundle', body: 'How many cells this bundle holds, and how many of them are sealed library cells.' },
   'bundle-id': { term: 'Bundle ID', body: 'The hash of the .bnr file this graph was exported from.' },

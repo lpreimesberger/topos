@@ -3,6 +3,7 @@ SPDX-License-Identifier: MIT
 SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 -->
 <script lang="ts">
+  import { provenanceFlag } from '../graph/model'
   import { app } from '../app/state.svelte'
   import type { Cell } from '../graph/model'
   import type { PortJson } from '../graph/schema'
@@ -29,7 +30,7 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
   <h3 class="label" data-hint="ports-calls">Calls · {cell.callees.length}</h3>
   <ul>
     {#each cellsOf(cell.callees) as c (c.id)}
-      <li><button class:sealed={c.tier === 'sealed'} onclick={() => app.go(c.id)}>{c.name}</button>{#if c.tier === 'sealed'} <span class="tag">SEALED</span>{/if}</li>
+      <li><button class:sealed={c.tier === 'sealed'} onclick={() => app.go(c.id)}>{c.name}</button>{#if c.tier === 'sealed'} <span class="tag">SEALED{provenanceFlag(c) ? ` · ${provenanceFlag(c)}` : ''}</span>{/if}</li>
     {/each}
   </ul>
   <h3 class="label" data-hint="ports-runtime">Runtime · {cell.bedrock.length}</h3>

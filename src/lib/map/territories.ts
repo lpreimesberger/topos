@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
-import type { Cell, GraphModel } from '../graph/model'
+import { provenanceFlag, type Cell, type GraphModel } from '../graph/model'
 
 export type TerritoryKind = 'root' | 'shared' | 'prefix' | 'package' | 'unreached'
 
@@ -86,7 +86,8 @@ interface Slot { key: string; kind: TerritoryKind; label: string }
 function slotFor(model: GraphModel, c: Cell, reach: Map<string, { root: string; many: boolean }>): Slot {
   if (c.tier === 'sealed') {
     const pk = c.packageKey
-    return { key: `pkg:${pk ?? '?'}`, kind: 'package', label: pk ?? 'sealed · unknown package' }
+    const flag = provenanceFlag(c)
+    return { key: `pkg:${pk ?? '?'}`, kind: 'package', label: pk ? (flag ? `${pk} · ${flag.toLowerCase()}` : pk) : 'sealed · unknown package' }
   }
   if (c.isRoot) return { key: `root:${c.id}`, kind: 'root', label: c.name }
   const p = prefixOf(c)

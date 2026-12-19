@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
-import type { Cell } from '../graph/model'
+import { packageSub, provenanceFlag, type Cell } from '../graph/model'
 import { bedrockKey, type EdgeKind, type Hood } from '../graph/neighborhood'
 import { elbow } from './geometry'
 
@@ -22,6 +22,7 @@ export interface LaidNode {
   isRoot: boolean
   stub: number           // hidden further neighbors (+n)
   compact: boolean
+  flag?: 'UNVERIFIED' | 'INVALID' | null // sealed plates whose provenance did not verify
 }
 export interface LaidEdge { key: string; kind: EdgeKind; d: string }
 export interface Overflow { column: ColumnName; x: number; y: number; count: number }
@@ -84,7 +85,7 @@ export function layoutHood(hood: Hood, width: number, height: number): HoodLayou
   const right: Entry[] = [
     ...hood.sealed.items.map((c): Entry => ({
       key: c.id, kind: 'sealed', w: PLATE.w, h: compact ? PLATE.compactH : PLATE.h, label: c.name,
-      sub: c.packageKey ?? 'sealed', title: `${c.name} · sealed · ${c.packageKey ?? ''}`,
+      flag: provenanceFlag(c), sub: packageSub(c), title: `${c.name} · sealed · ${c.packageKey ?? ''}`,
       cellId: c.id, isRoot: false, stub: c.callees.length, compact,
     })),
     ...hood.bedrock.items.map((r): Entry => ({

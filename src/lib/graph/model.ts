@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
-import type { GraphJsonDocument, NodeGraphJson, SubgraphGraphJson } from './schema'
+import type { GraphJsonDocument, NodeGraphJson, SubgraphGraphJson, Verification } from './schema'
 
 export type Tier = 'local' | 'sealed'
 
@@ -27,6 +27,8 @@ export interface Cell {
   callers: string[]     // cell ids
   bedrock: BedrockRef[] // sorted by baseId
   packageKey: string | null // 'package@seq' for sealed cells
+  /** The compiler's provenance verdict for a package cell; null for local cells and older exports. */
+  provenance: Verification | null
   raw: SubgraphGraphJson
 }
 
@@ -39,6 +41,23 @@ export interface GraphModel {
   entry: Cell | null
   packages: Map<string, Cell[]>
   bedrockFamilies: Map<string, BedrockRef[]>
+}
+
+/** 'UNVERIFIED' / 'INVALID' when the compiler could not verify a package cell, else null. */
+export function provenanceFlag(c: Pick<Cell, 'provenance'>): 'UNVERIFIED' | 'INVALID' | null {
+  return c.provenance === 'unverified' ? 'UNVERIFIED' : c.provenance === 'invalid' ? 'INVALID' : null
+}
+
+/** The worst verdict across a package's cells. */
+export function packageFlag(cells: Pick<Cell, 'provenance'>[]): 'UNVERIFIED' | 'INVALID' | null {
+  if (cells.some((c) => c.provenance === 'invalid')) return 'INVALID'
+  return cells.some((c) => c.provenance === 'unverified') ? 'UNVERIFIED' : null
+}
+
+/** Second line under a sealed cell's name: 'package@seq', plus the verdict when it is not verified. */
+export function packageSub(c: Pick<Cell, 'packageKey' | 'provenance'>): string {
+  const flag = provenanceFlag(c)
+  return `${c.packageKey ?? 'sealed'}${flag ? ` · ${flag.toLowerCase()}` : ''}`
 }
 
 export function allNodes(sg: SubgraphGraphJson): NodeGraphJson[] {
@@ -88,13 +107,16 @@ export function buildModel(doc: GraphJsonDocument): GraphModel {
       name,
       shortHash: (sg.hash ?? '').slice(0, 12),
       isRoot: sg.is_root,
-      tier: sg.sealed ? 'sealed' : 'local',
+      // A package cell is library code whether or not its provenance verified;
+      // the verdict is shown separately (cell.provenance).
+      tier: sg.sealed || sg.origin ? 'sealed' : 'local',
       group: slash > 0 ? name.slice(0, slash) : null,
       hasLoop: sg.regions.some((r) => r.role === 'theta_body'),
       callees: [],
       callers: [],
       bedrock: bedrockRefs(sg),
       packageKey: sg.origin ? `${sg.origin.package}@${sg.origin.seq}` : null,
+      provenance: sg.origin?.verification ?? null,
       raw: sg,
     }
   })

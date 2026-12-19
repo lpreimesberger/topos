@@ -3,6 +3,7 @@ SPDX-License-Identifier: MIT
 SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 -->
 <script lang="ts">
+  import { packageFlag } from '../graph/model'
   import { app } from '../app/state.svelte'
   import { groupIndex, type IndexRow } from '../app/index-groups'
   import Lock from './icons/Lock.svelte'
@@ -51,7 +52,8 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
 
       <h2 class="label" data-hint="index-sealed">Sealed · {g.counts.sealed}</h2>
       {#each g.sealed as p (p.key)}
-        <h3 class="pkg mono">{p.key}</h3>
+        {@const flag = packageFlag(app.model?.packages.get(p.key) ?? [])}
+        <h3 class="pkg mono">{p.key}{#if flag} <span class="flag {flag.toLowerCase()}" data-hint="provenance-{flag.toLowerCase()}">{flag}</span>{/if}</h3>
         <ul>{#each p.rows as r (r.id)}{@render rowButton(r)}{/each}</ul>
       {/each}
 
@@ -98,6 +100,9 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
   .row:hover { background: var(--tp-raised); color: var(--tp-text); }
   .row[aria-current='true'] { background: var(--tp-selected); color: var(--tp-focus); box-shadow: inset 2px 0 0 var(--tp-focus); }
   .row.sealed { color: var(--tp-sealed); }
+  .flag { margin-left: 6px; font-size: var(--tp-fs-2xs); letter-spacing: .06em; }
+  .flag.unverified { color: var(--tp-warn); }
+  .flag.invalid { color: var(--tp-danger); }
   .br { color: var(--tp-bedrock); }
   .name { flex: 0 0 auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .hint {
