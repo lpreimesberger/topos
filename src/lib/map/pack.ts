@@ -1,6 +1,8 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import type { Territory, TerritoryKind, TerritoryMap } from './territories'
 
-/** World units. At zoom 1 one pitch fits a labelled hex. */
+/** World units. At zoom 1 one pitch fits a labeled hex. */
 export const PITCH_X = 132
 export const PITCH_Y = 96
 export const HEAD = 40       // territory header (label, count)
@@ -81,7 +83,7 @@ function labelPoint(points: [number, number][], rects: PlacedTerritory[], fallba
   return best ?? fallback
 }
 
-/** Shelf-pack territories in order; cells sit in centred lines, one depth group after another. */
+/** Shelf-pack territories in order; cells sit in centered lines, one depth group after another. */
 export function packTerritories(tm: TerritoryMap): MapLayout {
   const ms = tm.territories.map((t) => ({ t, ...measure(t) }))
   const area = ms.reduce((s, m) => s + (m.w + GAP) * (m.h + GAP), 0)

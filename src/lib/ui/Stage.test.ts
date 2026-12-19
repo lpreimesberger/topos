@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import { describe, expect, it, beforeEach } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/svelte'
 import Stage from './Stage.svelte'
@@ -24,7 +26,7 @@ describe('Stage', () => {
   })
   it('switches to the bundle map and back with the mode bar', async () => {
     render(Stage)
-    const hood = screen.getByRole('button', { name: 'Neighbourhood' })
+    const hood = screen.getByRole('button', { name: 'Neighborhood' })
     const map = screen.getByRole('button', { name: 'Bundle map' })
     expect(hood).toHaveAttribute('aria-pressed', 'true')
     await fireEvent.click(map)

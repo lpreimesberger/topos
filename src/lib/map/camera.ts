@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import type { MapLayout } from './pack'
 
 /** screen = world × k + t */
@@ -45,7 +47,7 @@ export function easeOut(t: number): number {
   return 1 - (1 - t) ** 3
 }
 
-/** Fit the cell's territory, with k clamped to the cells level; centre on the cell if the clamp zoomed in. */
+/** Fit the cell's territory, with k clamped to the cells level; center on the cell if the clamp zoomed in. */
 export function focusCamera(layout: MapLayout, cellId: string, vw: number, vh: number): Camera | null {
   const cell = layout.cellById.get(cellId)
   if (!cell) return null

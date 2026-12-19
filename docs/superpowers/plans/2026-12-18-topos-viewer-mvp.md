@@ -1,8 +1,12 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
+-->
 # Topos Viewer MVP Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A static, read-only Svelte 5 web app that loads a Binaric graph JSON (`binaric bundle inspect <file.bnr> --graph-json`) and lets a human browse cells through a two-hop neighbourhood graph, plus a readable, annotated s-expr "readout".
+**Goal:** A static, read-only Svelte 5 web app that loads a Binaric graph JSON (`binaric bundle inspect <file.bnr> --graph-json`) and lets a human browse cells through a two-hop neighborhood graph, plus a readable, annotated s-expr "readout".
 
 **Architecture:** Pure TypeScript core (`src/lib/graph`, `src/lib/stage`, `src/lib/readout`, `src/lib/app/*.ts`) does all the data work and is unit-tested against the real fixture. Thin Svelte 5 components (`src/lib/ui`) render that data using only the sealed `--tp-*` CSS tokens. CodeMirror 6 (read-only for now) renders the readout, so the editor phase reuses it. App state lives in one runes-based store (`state.svelte.ts`); the URL hash (`#/cell/<name>`) holds the focus cell, so back/forward and deep links work natively.
 
@@ -12,7 +16,7 @@
 
 ## Read before starting (every task)
 
-1. **Design law:** `design-system/topos/MASTER.md` (sealed v1.1) and `design-system/topos/tokens.css`. **Never edit either file.** Components use **only** `var(--tp-*)` tokens: no raw hex colours, no `--ast-*` primitives. Run `sha256sum -c design-system/topos/SEAL.sha256` before you start; if it fails, STOP and report.
+1. **Design law:** `design-system/topos/MASTER.md` (sealed v1.1) and `design-system/topos/tokens.css`. **Never edit either file.** Components use **only** `var(--tp-*)` tokens: no raw hex colors, no `--ast-*` primitives. Run `sha256sum -c design-system/topos/SEAL.sha256` before you start; if it fails, STOP and report.
 2. **Data law:** `Schema.md` (graph JSON contract, schema v1).
 3. **Vocabulary:** bundle = `.bnr`; graph = the JSON; **cell** = one subgraph; **sealed cell** = `subgraph.sealed === true` (from a signed package, with `origin`); **bedrock** = an op with `kind: "bedrock"` (a runtime contract, *not* a cell). Inside a cell, nodes are called **ops**.
 4. **Fixture facts** (the sample graph, `public/samples/bhttpd.graph.json`): 46 cells, 12 sealed, roots `serve_http` and `serve_https`, entry `serve_http`. Sealed packages are `binaric-http@2` and `binaric-primitives-pure@1`. There are 10 bedrock families and 28 distinct bedrock contracts. The bundle is **unsigned**.
@@ -524,7 +528,7 @@ describe('buildModel', () => {
     const total = [...m.bedrockFamilies.values()].reduce((n, refs) => n + refs.length, 0)
     expect(total).toBe(28)
   })
-  it('normalises bedrock ids', () => {
+  it('normalizes bedrock ids', () => {
     expect(bedrockBaseId('binaric.chan.send_t/1#abcd')).toBe('binaric.chan.send_t/1')
     expect(bedrockBaseId('binaric.fs.read/1')).toBe('binaric.fs.read/1')
     expect(bedrockFamily('binaric.hw.gpio_watch_t')).toBe('binaric.hw')
@@ -697,7 +701,7 @@ git commit -m "feat(graph): model with tiers, call relations, bedrock refs, pack
 
 ---
 
-### Task 4: Neighbourhood + root path
+### Task 4: Neighborhood + root path
 
 **Files:**
 - Create: `src/lib/graph/neighborhood.ts`
@@ -869,7 +873,7 @@ Expected: all passed.
 
 ```bash
 git add src/lib/graph/neighborhood.ts src/lib/graph/neighborhood.test.ts
-git commit -m "feat(graph): two-hop neighbourhood with column caps and root path"
+git commit -m "feat(graph): two-hop neighborhood with column caps and root path"
 ```
 
 ---
@@ -913,7 +917,7 @@ const W = 620, H = 620
 const lay = (name: string) => layoutHood(neighborhood(fixtureModel(), cellByName(name).id), W, H)
 
 describe('layoutHood', () => {
-  it('centres the focus cell and docks bedrock on the right edge', () => {
+  it('centers the focus cell and docks bedrock on the right edge', () => {
     const l = lay('plain_stream_file')
     const focus = l.nodes.find((n) => n.kind === 'focus')!
     expect(focus.x).toBe(Math.round(W * 0.45))
@@ -1005,8 +1009,8 @@ export interface LaidNode {
   key: string
   kind: LaidKind
   column: ColumnName
-  x: number   // centre
-  y: number   // centre
+  x: number   // center
+  y: number   // center
   w: number
   h: number
   label: string
@@ -1014,7 +1018,7 @@ export interface LaidNode {
   title: string          // full text for tooltip / aria
   cellId: string | null  // null for bedrock
   isRoot: boolean
-  stub: number           // hidden further neighbours (+n)
+  stub: number           // hidden further neighbors (+n)
   compact: boolean
 }
 export interface LaidEdge { key: string; kind: EdgeKind; d: string }
@@ -2020,7 +2024,7 @@ git commit -m "feat(ui): cell index rail with roots, cells, sealed packages, bed
 
 ---
 
-### Task 10: Neighbourhood stage (graph)
+### Task 10: Neighborhood stage (graph)
 
 **Files:**
 - Create: `src/lib/ui/graph/HexCell.svelte`, `src/lib/ui/graph/SealedPlate.svelte`, `src/lib/ui/graph/BedrockTab.svelte`
@@ -2275,9 +2279,9 @@ Expected: FAIL.
   }
 </script>
 
-<section class="stage" bind:clientWidth={width} bind:clientHeight={height} aria-label="Neighbourhood graph">
+<section class="stage" bind:clientWidth={width} bind:clientHeight={height} aria-label="Neighborhood graph">
   <header class="ghead label">
-    Neighbourhood · <b>{app.hops}-hop</b> · centred on {hood?.focus.name}
+    Neighborhood · <b>{app.hops}-hop</b> · centered on {hood?.focus.name}
     <button class="hops" aria-pressed={app.hops === 2} onclick={() => (app.hops = app.hops === 2 ? 1 : 2)}>
       {app.hops === 2 ? 'Show 1-hop' : 'Show 2-hop'}
     </button>
@@ -2383,7 +2387,7 @@ Expected: 2 passed. (jsdom reports 0×0 for `bind:clientWidth`; the layout still
 ```bash
 npm run check && npx vitest run
 git add src/lib/ui/Stage.svelte src/lib/ui/Stage.test.ts src/lib/ui/graph/
-git commit -m "feat(ui): neighbourhood stage with hex cells, sealed plates, bedrock tabs, conduits, keyboard nav"
+git commit -m "feat(ui): neighborhood stage with hex cells, sealed plates, bedrock tabs, conduits, keyboard nav"
 ```
 
 ---
@@ -2847,7 +2851,7 @@ git commit -m "feat(ui): inspector with CodeMirror readout, raw s-expr, ports an
 
 - [ ] `sha256sum -c design-system/topos/SEAL.sha256` passes (the sealed files are untouched)
 - [ ] `npm run check && npx vitest run && npm run build` all pass
-- [ ] `grep -rnE '#[0-9A-Fa-f]{3,8}\b' src --include=*.svelte` finds no raw hex colours in components (hashes in strings are fine)
+- [ ] `grep -rnE '#[0-9A-Fa-f]{3,8}\b' src --include=*.svelte` finds no raw hex colors in components (hashes in strings are fine)
 - [ ] `npm run dev`, then open `http://localhost:5173/#/cell/plain_stream_file` in Playwright and screenshot it. Check against the MASTER.md §11 checklist: theta band and bedrock notes in the readout; hex/plate/tab shapes; conduits; theme toggle to phosphor keeps sealed, bedrock and focus distinguishable; keyboard (`/`, arrows in the graph, Enter, `[`/`]`, Esc); no horizontal page scroll at 1280×720; drawer layout under 1100px.
 - [ ] Report the results to the user with screenshots.
 

@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
+-->
 # Topos
 
 Web UI for Binaric bundles. Phase 1 is a static, read-only browser: it loads the compiler's graph JSON (`binaric bundle inspect <file.bnr> --graph-json`, schema v1) and renders cells as a navigable graph with readable s-expr ("readout") views. Phase 2 couples it to the compiler as an editor. JavaScript/TypeScript only; the compiler (`binaric`, on PATH) is ours, so missing graph data gets fixed there rather than hacked around here.
@@ -6,7 +10,7 @@ Vocabulary: **bundle** = `.bnr`, **graph** = the JSON dump, **cell** = a subgrap
 
 ## Design system: SEALED
 
-`design-system/topos/MASTER.md` and `design-system/topos/tokens.css` are sealed (v1, 2026-12-18).
+`design-system/topos/MASTER.md` and `design-system/topos/tokens.css` are sealed (v1.2, 2026-12-19).
 
 - Every UI must follow MASTER.md. Components use only the semantic `--tp-*` tokens.
 - Do **not** edit, regenerate (`--persist --force`), or "improve" the sealed files unless the user explicitly approves that specific change in the current conversation. Propose changes in chat instead.

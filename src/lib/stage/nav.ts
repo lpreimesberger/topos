@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 export type Dir = 'left' | 'right' | 'up' | 'down'
 export interface NavPoint { key: string; x: number; y: number }
 

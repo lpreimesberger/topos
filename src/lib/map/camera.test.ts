@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import { describe, expect, it } from 'vitest'
 import { centerOn, fitAll, fitRect, focusCamera, K_MAX, K_MIN, lerpCamera, panBy, toScreen, toWorld, viewRect, zoomAt } from './camera'
 import { detailFor, visibleCells } from './lod'
@@ -21,7 +23,7 @@ describe('camera', () => {
     expect(zoomAt(c, 0, 0, 1000).k).toBe(K_MAX)
     expect(zoomAt(c, 0, 0, 0.00001).k).toBe(K_MIN)
   })
-  it('fitRect centres the rect inside the margin', () => {
+  it('fitRect centers the rect inside the margin', () => {
     const c = fitRect({ x: 0, y: 0, w: 1000, h: 500 }, 600, 400, 50)
     expect(c.k).toBe(0.5)
     expect(toScreen(c, 500, 250)).toEqual([300, 200])

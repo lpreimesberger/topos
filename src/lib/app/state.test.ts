@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import { describe, expect, it, vi } from 'vitest'
 import { app } from './state.svelte'
 import { cellByName, fixtureText } from '../../test/fixture'

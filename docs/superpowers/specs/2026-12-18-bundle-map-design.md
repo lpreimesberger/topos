@@ -1,10 +1,14 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
+-->
 # Bundle map: design
 
 Status: approved in chat, 2026-12-18. Implements the `BUNDLE MAP` stage mode reserved in `design-system/topos/MASTER.md` §2 and §5. Sealed design files do not change.
 
 ## Purpose
 
-**Orientation.** The map shows the shape of the whole bundle at a glance and works as a launchpad: find a cell, then open it in `NEIGHBOURHOOD`. It must stay usable at thousands of cells, so it has level-of-detail and zoom from day one.
+**Orientation.** The map shows the shape of the whole bundle at a glance and works as a launchpad: find a cell, then open it in `NEIGHBORHOOD`. It must stay usable at thousands of cells, so it has level-of-detail and zoom from day one.
 
 Out of scope: minimap, saved camera positions, editing, a full effect/impact view, sub-territories for nested prefixes.
 
@@ -42,10 +46,10 @@ Code: `src/lib/map/territories.ts`, pure TS, no UI.
 
 ## 2. Layout (world coordinates)
 
-- Each cell has a pitch of 132 × 96 world units. At zoom 1 that fits a labelled hex.
+- Each cell has a pitch of 132 × 96 world units. At zoom 1 that fits a labeled hex.
 - A territory's width in columns is `clamp(ceil(sqrt(2n)), 3, 200)`, which keeps even a 3,000-cell territory landscape. A depth row longer than that wraps onto more lines, and depth groups are separated by an extra 16 units. Every territory has a 40-unit header and 24-unit padding.
 - Territories are shelf-packed in order with 64-unit gaps. The shelf width targets a landscape aspect (`sqrt(total area × 1.6)`, but never narrower than the widest territory).
-- Conduits run as orthogonal elbows between territory centres. They're drawn under the territory fills, so they show only in the gaps. The count label sits at the conduit's midpoint and is drawn on top.
+- Conduits run as orthogonal elbows between territory centers. They're drawn under the territory fills, so they show only in the gaps. The count label sits at the conduit's midpoint and is drawn on top.
 
 Code: `src/lib/map/pack.ts`.
 
@@ -56,14 +60,14 @@ Code: `src/lib/map/pack.ts`.
   - **territories** below 14px: walls, labels, counts, conduits.
   - **density** from 14 to 80px: cells as dots, plus intra-territory edges, faint.
   - **cells** at 80px or more: hexes and plates with labels.
-- **Focus camera:** fit the focus cell's territory, with `k` clamped to `[0.6, 1.2]`. If the clamp raised `k`, centre on the cell instead of the territory.
+- **Focus camera:** fit the focus cell's territory, with `k` clamped to `[0.6, 1.2]`. If the clamp raised `k`, center on the cell instead of the territory.
 - **Fly:** animate the camera over `--tp-dur-refocus`, read with `getComputedStyle` and parsed as ms (320ms), with ease-out. The reduced-motion tokens set it to near zero, which jumps.
 
 Code: `src/lib/map/camera.ts` and `src/lib/map/lod.ts`.
 
 ## 4. Rendering
 
-- **Canvas** draws everything at every level, culled to the viewport: conduits, territory walls (a rectangle with the top-left and bottom-right corners cut at 12 world units, as in the approved mockup), labels and counts, dots or cells, intra-territory edges, and hover/selection highlights. Colours are read from the `--tp-*` custom properties at draw time, so the Phosphor theme works without extra code.
+- **Canvas** draws everything at every level, culled to the viewport: conduits, territory walls (a rectangle with the top-left and bottom-right corners cut at 12 world units, as in the approved mockup), labels and counts, dots or cells, intra-territory edges, and hover/selection highlights. Colors are read from the `--tp-*` custom properties at draw time, so the Phosphor theme works without extra code.
 - **SVG overlay:** at the **cells** level, when 100 or fewer cells are visible (the threshold in MASTER.md §5), those cells are also drawn as the existing `HexCell` / `SealedPlate` components in an SVG layer. That gives focus rings, hover, `aria-label`s and keyboard focus. In this case the canvas skips its own cell glyphs. The overlay wrapper sets `:global(.node), :global(.plate) { transition: none }` so overlay nodes never lag a pan. Overlay cells use `LaidNode` kind `cell` (r 28), and the selected cell uses kind `focus`. Roots get the existing root ring through `isRoot`.
 - **Device pixel ratio:** the canvas backing store is scaled by `devicePixelRatio`.
 
@@ -71,12 +75,12 @@ Code: `src/lib/map/draw.ts` (pure drawing over a `CanvasRenderingContext2D`), `s
 
 ## 5. Interaction and app integration
 
-- **Mode switch:** the stage header gets `NEIGHBOURHOOD` / `BUNDLE MAP` tabs, and `m` toggles them (same guards as the other global keys). The existing neighbourhood view moves unchanged into `Neighbourhood.svelte`, and `Stage.svelte` becomes the header plus a mode switch.
-- **Routing:** `route.ts` gets `routeHash(mode, cell | null)` and `parseRoute(hash) → { mode, ref } | null`. `cellHash` and `parseHash` stay as hood-mode wrappers. `#/map` with no ref means map mode at the entry cell and is not canonicalised. Hashless cells use the name only. The map route is `#/map/<name@hash>` (`#/map` alone is fine). It uses the same parsing, canonicalisation and in-app history as `#/cell/…`. `app.mode` comes from the hash, and `app.go(id, mode?)` keeps the current mode unless one is given.
+- **Mode switch:** the stage header gets `NEIGHBORHOOD` / `BUNDLE MAP` tabs, and `m` toggles them (same guards as the other global keys). The existing neighborhood view moves unchanged into `Neighborhood.svelte`, and `Stage.svelte` becomes the header plus a mode switch.
+- **Routing:** `route.ts` gets `routeHash(mode, cell | null)` and `parseRoute(hash) → { mode, ref } | null`. `cellHash` and `parseHash` stay as hood-mode wrappers. `#/map` with no ref means map mode at the entry cell and is not canonicalized. Hashless cells use the name only. The map route is `#/map/<name@hash>` (`#/map` alone is fine). It uses the same parsing, canonicalization and in-app history as `#/cell/…`. `app.mode` comes from the hash, and `app.go(id, mode?)` keeps the current mode unless one is given.
 - **Pointer:**
   - Clicking a territory flies to it.
   - Clicking a cell selects it: `app.go(id)` in map mode, which updates the inspector and the URL. Selection pushes history like any other navigation, so Back walks back through selections.
-  - Clicking or activating the already-selected cell (or double-clicking any cell) opens it in `NEIGHBOURHOOD`.
+  - Clicking or activating the already-selected cell (or double-clicking any cell) opens it in `NEIGHBORHOOD`.
 - **Hover:** hovering a cell highlights it plus its callers and callees, draws their call lines, and dims everything else. Hovering a territory raises its wall.
 - **Runtime dock:** a strip of HTML toggle buttons on the right edge of the map, one per family with its count. At most one family is pressed at a time, and pressing it again clears it. While a family is pressed, the cells using it are highlighted and the rest are dimmed.
 - **Entering the map** uses the focus camera on the current cell. When `app.focusId` changes from outside the map (rail, search, history), the camera flies to the new focus unless that cell is already visible at the cells level.
@@ -84,7 +88,7 @@ Code: `src/lib/map/draw.ts` (pure drawing over a `CanvasRenderingContext2D`), `s
   - The canvas is focusable.
   - At the territories and density levels, arrows move a territory cursor (drawn as a focus ring) and Enter flies to that territory.
   - At the cells level, arrows move between overlay cells (reusing `nearestInDirection`) and Enter activates.
-  - `+`/`-` zoom around the centre and `0` fits the bundle.
+  - `+`/`-` zoom around the center and `0` fits the bundle.
   - Esc flies out to fit the bundle if the view is zoomed in past it. Otherwise it calls `app.back()`.
 - **Accessibility:** the canvas has `role="img"` and a text summary (counts of territories and cells). The cell index rail stays the accessible way into every cell.
 

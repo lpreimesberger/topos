@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import { buildModel, type GraphModel } from '../graph/model'
 import { GraphLoadError, parseGraph } from '../graph/load'
 import { parseRoute, resolveCellRef, routeHash, type StageMode } from './route'
@@ -37,7 +39,7 @@ class AppState {
     this.mode = route?.mode ?? 'hood'
     const cell = (route?.ref ? resolveCellRef(m, route.ref) : null) ?? m.entry ?? m.cells[0] ?? null
     this.focusId = cell?.id ?? null
-    // Canonicalise bare-name, legacy or stale links to name@hash in place (no new history entry).
+    // Canonicalize bare-name, legacy or stale links to name@hash in place (no new history entry).
     if (route?.ref && cell) {
       const canon = routeHash(this.mode, cell)
       if (location.hash !== canon) history.replaceState(history.state, '', canon)

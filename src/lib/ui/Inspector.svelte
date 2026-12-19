@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
+-->
 <script lang="ts">
   import { app, type InspectorTab } from '../app/state.svelte'
   import { linearTypes, opCounts } from '../app/format'

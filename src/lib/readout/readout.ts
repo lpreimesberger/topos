@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import { bedrockBaseId, type Cell, type GraphModel } from '../graph/model'
 import type { RegionGraphJson } from '../graph/schema'
 

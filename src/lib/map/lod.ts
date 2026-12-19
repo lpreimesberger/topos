@@ -1,10 +1,12 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import type { Rect } from './camera'
 import { PITCH_X, type MapLayout, type PlacedCell } from './pack'
 
 export type Detail = 'territories' | 'density' | 'cells'
 
 export const DENSITY_PX = 14  // on-screen cell pitch where dots appear
-export const CELLS_PX = 80    // on-screen cell pitch where labelled cells appear
+export const CELLS_PX = 80    // on-screen cell pitch where labeled cells appear
 export const OVERLAY_MAX = 100 // MASTER.md §5: SVG below ~100 visible cells, canvas above
 
 export function detailFor(k: number): Detail {

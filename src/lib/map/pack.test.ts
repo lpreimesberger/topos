@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import { describe, expect, it } from 'vitest'
 // @ts-expect-error plain JS module without types
 import { synthetic } from '../../../scripts/synthetic.mjs'
@@ -38,7 +40,7 @@ describe('packTerritories', () => {
       expect(t.y + t.h).toBeLessThanOrEqual(layout.height)
     }
   })
-  it('routes conduits between territory centres with a label point', () => {
+  it('routes conduits between territory centers with a label point', () => {
     expect(layout.conduits.length).toBeGreaterThan(0)
     for (const c of layout.conduits) {
       const a = layout.territoryByKey.get(c.from)!

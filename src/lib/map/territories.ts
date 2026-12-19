@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import type { Cell, GraphModel } from '../graph/model'
 
 export type TerritoryKind = 'root' | 'shared' | 'prefix' | 'package' | 'unreached'

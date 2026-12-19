@@ -1,5 +1,7 @@
+/* SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger */
 /* ==========================================================================
-   TOPOS · DESIGN TOKENS · v1.1 · SEALED 2026-12-18
+   TOPOS · DESIGN TOKENS · v1.2 · SEALED 2026-12-19
    Theme: Astrogation (default). See MASTER.md. Do not edit without explicit
    user approval; re-seal with `sha256sum design-system/topos/{MASTER.md,tokens.css} > design-system/topos/SEAL.sha256`.
 
@@ -114,7 +116,7 @@
   /* motion */
   --tp-dur-fast: 120ms;
   --tp-dur: 200ms;
-  --tp-dur-refocus: 320ms;   /* graph re-centre on new focus */
+  --tp-dur-refocus: 320ms;   /* graph re-center on new focus */
   --tp-ease: cubic-bezier(.2, .7, .2, 1);
 }
 

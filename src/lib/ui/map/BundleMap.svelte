@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
+-->
 <script lang="ts">
   import { untrack } from 'svelte'
   import { app } from '../../app/state.svelte'
@@ -101,7 +105,7 @@
     if (!canvas || !layout || !app.model || !width || !height) return
     const ctx = canvas.getContext('2d')
     if (!ctx) return // jsdom
-    void app.theme // redraw with the new token colours when the theme changes
+    void app.theme // redraw with the new token colors when the theme changes
     const dpr = window.devicePixelRatio || 1
     const bw = Math.round(width * dpr)
     const bh = Math.round(height * dpr)
@@ -174,7 +178,7 @@
     if (h?.kind === 'cell') app.go(h.id, 'hood')
   }
 
-  /** First activation selects; activating the selected cell opens it in the neighbourhood. */
+  /** First activation selects; activating the selected cell opens it in the neighborhood. */
   function activate(id: string) {
     if (app.focusId === id) app.go(id, 'hood')
     else app.go(id)
@@ -182,7 +186,7 @@
 
   // ---- keyboard ----
   const DIRS: Record<string, Dir> = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }
-  function zoomCentre(f: number) {
+  function zoomCenter(f: number) {
     cancelAnimationFrame(anim)
     cam = zoomAt(cam, width / 2, height / 2, f)
   }
@@ -190,8 +194,8 @@
     if (!layout || !width) return
     const onCell = !!(e.target as Element).closest?.('[data-key]')
     const dir = DIRS[e.key]
-    if (e.key === '+' || e.key === '=') zoomCentre(1.25)
-    else if (e.key === '-') zoomCentre(0.8)
+    if (e.key === '+' || e.key === '=') zoomCenter(1.25)
+    else if (e.key === '-') zoomCenter(0.8)
     else if (e.key === '0') fly(fitAll(layout, width, height))
     else if (e.key === 'Escape') {
       const all = fitAll(layout, width, height)
@@ -211,12 +215,12 @@
     e.preventDefault()
   }
 
-  // ---- SVG overlay nodes (reuse the neighbourhood components) ----
+  // ---- SVG overlay nodes (reuse the neighborhood components) ----
   function overlayNode(p: PlacedCell): LaidNode {
     const c = app.model!.byId.get(p.id)!
     const sealed = c.tier === 'sealed'
     const focus = c.id === app.focusId
-    // Map glyphs are smaller than the neighbourhood's so the focus tag fits inside one row pitch.
+    // Map glyphs are smaller than the neighborhood's so the focus tag fits inside one row pitch.
     const s = Math.min(1, cam.k) * 0.8
     const w = sealed ? PLATE.w * s : 2 * HEX_R.cell * s
     const maxChars = Math.max(4, Math.floor((PITCH_X * cam.k) / 7.5))

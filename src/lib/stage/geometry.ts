@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 const f = (n: number) => Math.round(n * 10) / 10
 
 /** Orthogonal "conduit" from (x1,y1) to (x2,y2): horizontal, vertical at the midpoint, horizontal. Rounded corners of radius r. */

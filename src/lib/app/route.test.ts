@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import { describe, expect, it } from 'vitest'
 import { cellHash, parseHash, resolveCellRef } from './route'
 import { parseRoute, routeHash } from './route'

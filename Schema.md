@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
+-->
 # Binaric Graph JSON Export Contract (`schema_version = 1`)
 
 **Status:** Shipped (`src/graph_json.rs`). Single source of truth for the human RVSDG visualizer / IDE (`tools/viewer/`).

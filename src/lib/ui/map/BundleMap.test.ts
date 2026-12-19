@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import { beforeEach, describe, expect, it } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/svelte'
 import BundleMap from './BundleMap.svelte'
@@ -9,7 +11,7 @@ describe('BundleMap', () => {
     history.replaceState(null, '', '#/map/plain_stream_file')
     app.load(fixtureText(), 'fixture')
   })
-  it('summarises the bundle on the canvas', () => {
+  it('summarizes the bundle on the canvas', () => {
     render(BundleMap)
     expect(app.mode).toBe('map')
     expect(screen.getByRole('img', { name: 'Bundle map: 46 cells in 5 territories' })).toBeInTheDocument()

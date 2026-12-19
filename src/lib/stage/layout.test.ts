@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import { describe, expect, it } from 'vitest'
 import { layoutHood, TAB } from './layout'
 import { neighborhood } from '../graph/neighborhood'
@@ -7,7 +9,7 @@ const W = 620, H = 620
 const lay = (name: string) => layoutHood(neighborhood(fixtureModel(), cellByName(name).id), W, H)
 
 describe('layoutHood', () => {
-  it('centres the focus cell and docks bedrock on the right edge', () => {
+  it('centers the focus cell and docks bedrock on the right edge', () => {
     const l = lay('plain_stream_file')
     const focus = l.nodes.find((n) => n.kind === 'focus')!
     expect(focus.x).toBe(Math.round(W * 0.45))

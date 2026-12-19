@@ -1,9 +1,11 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import type { GraphModel } from '../graph/model'
 import { viewRect, type Camera, type Rect } from './camera'
 import type { Detail } from './lod'
 import { NOTCH, PITCH_X, type MapLayout, type PlacedTerritory } from './pack'
 
-/** Colours come from the sealed --tp-* tokens at draw time; the fallbacks are Astrogation's values. */
+/** Colors come from the sealed --tp-* tokens at draw time; the fallbacks are Astrogation's values. */
 export interface MapColors {
   bg: string; panel: string; wall: string; text: string; text2: string; muted: string; decor: string
   cell: string; distant: string; focus: string; call: string; sealed: string; sealedPlate: string
@@ -40,7 +42,7 @@ export interface DrawState {
   hoverId: string | null
   hoverTerritory: string | null
   cursorTerritory: string | null
-  highlight: Set<string> | null // emphasised cells; everything else is dimmed
+  highlight: Set<string> | null // emphasized cells; everything else is dimmed
   overlay: boolean              // the SVG overlay draws the cell glyphs
 }
 
@@ -145,7 +147,7 @@ export function drawMap(ctx: CanvasRenderingContext2D, layout: MapLayout, model:
     ctx.stroke()
     ctx.globalAlpha = 1
 
-    // 4. The hovered cell's calls, in full colour.
+    // 4. The hovered cell's calls, in full color.
     const hover = s.hoverId ? model.byId.get(s.hoverId) : undefined
     const hp = hover ? layout.cellById.get(hover.id) : undefined
     if (hover && hp) {

@@ -1,6 +1,10 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
+-->
 # Design System Master File — Topos
 
-> **SEALED 2026-12-18 · v1.1** (v1.1: bedrock split from sealed cells as a third tier). This file and `tokens.css` are the source of truth for every Topos UI.
+> **SEALED 2026-12-19 · v1.2** (v1.2: US English spelling, SPDX license header. v1.1: bedrock split from sealed cells as a third tier). This file and `tokens.css` are the source of truth for every Topos UI.
 > Do **not** change them (or regenerate them with `--persist --force`) without explicit user approval
 > in the current conversation. After an approved change, bump the version line here and re-seal:
 > `sha256sum design-system/topos/MASTER.md design-system/topos/tokens.css > design-system/topos/SEAL.sha256`
@@ -43,8 +47,8 @@ Never write "node" in user-facing copy where "cell" is meant. Inside a cell, RVS
 ┌───────────────────────────── top bar (48) ──────────────────────────────┐
 │ logo · bundle › root › … › cell (breadcrumb) ·· sig status · counts     │
 ├──────────┬──────────────────────────────────────────┬───────────────────┤
-│ CELL     │ STAGE: neighbourhood graph                │ INSPECTOR         │
-│ INDEX    │ focus cell centred on polar hop rings      │ title · hash      │
+│ CELL     │ STAGE: neighborhood graph                │ INSPECTOR         │
+│ INDEX    │ focus cell centered on polar hop rings      │ title · hash      │
 │ (220)    │ callers ← left · sealed/bedrock → right            │ effect/linear     │
 │ roots    │ siblings & hop ≥ 2 recede "in the distance" │ tabs: READOUT ·   │
 │ cells    │ legend (bottom-left)                       │ S-EXPR · PORTS ·  │
@@ -54,8 +58,8 @@ Never write "node" in user-facing copy where "cell" is meant. Inside a cell, RVS
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
-- **Single focus model.** Exactly one *focus cell* at a time. Selecting it anywhere (rail, graph, breadcrumb, readout call link) re-centres the stage, updates the inspector, and pushes to history. Back/forward and deep links (`#/cell/<name-or-hash>`) must work.
-- **Stage modes:** `NEIGHBOURHOOD` (default, 1-hop or 2-hop) and `BUNDLE MAP` (all cells, clustered by name prefix such as `http/` and `prims/`). Switch from the stage header.
+- **Single focus model.** Exactly one *focus cell* at a time. Selecting it anywhere (rail, graph, breadcrumb, readout call link) re-centers the stage, updates the inspector, and pushes to history. Back/forward and deep links (`#/cell/<name-or-hash>`) must work.
+- **Stage modes:** `NEIGHBORHOOD` (default, 1-hop or 2-hop) and `BUNDLE MAP` (all cells, clustered by name prefix such as `http/` and `prims/`). Switch from the stage header.
 - **Cell index** groups: ROOTS, CELLS (folds shared `prefix/`), SEALED (grouped by `origin.package@seq`), BEDROCK (grouped by contract family, `binaric.<family>.*`). Each row shows a right-aligned hint: effects for roots, out-degree `n→` for cells, `θ` if the cell has a loop.
 - **Inspector** stays readable at all times; it is the future edit surface.
 - **Minimum viewport** 1280×720. Below 1100px wide, the inspector becomes a bottom drawer. Never scroll the page horizontally.
@@ -82,9 +86,9 @@ Palette (all text pairs ≥ 4.5:1 on `--tp-bg`; see `tokens.css` for the full li
 1. **Orthogonal conduits** (borrowed from B): call edges are routed horizontal–vertical–horizontal with 6px rounded corners, 1.5px, no glow. No curved spline spaghetti.
 2. **Glow budget = 1.** Only the focus cell glows (`--tp-glow`). No glowing text, edges, or chrome, ever.
 3. **Depth instead of clutter:** hop-2 and sibling cells render smaller (r × 0.65), in `--tp-cell-distant`, with muted labels, so they read as "in the distance". Hop ≥ 3 is not drawn; it becomes a `+n` count stub on its parent.
-4. **Muted greys raised to pass AA** (`#7891A3` text, `#6E8798` comments). Anything below 4.5:1 is decoration only.
+4. **Muted grays raised to pass AA** (`#7891A3` text, `#6E8798` comments). Anything below 4.5:1 is decoration only.
 5. **Mode bar** (borrowed from B): the status bar's left slot is a solid mode badge, `READ-ONLY` (ok green) now and `EDIT` (focus cyan) later.
-6. **Redundant encoding** (borrowed from C): meaning never depends on colour alone (see §5).
+6. **Redundant encoding** (borrowed from C): meaning never depends on color alone (see §5).
 
 ## 4. Typography
 
@@ -96,7 +100,7 @@ Palette (all text pairs ≥ 4.5:1 on `--tp-bg`; see `tokens.css` for the full li
 
 ## 5. Graph visual encoding (sealed)
 
-| Thing | Shape | Colour | Redundant cue |
+| Thing | Shape | Color | Redundant cue |
 |---|---|---|---|
 | Focus cell | hex, r = 44, inner hex + spokes | `--tp-focus` + glow | `ACTIVE CELL` tag |
 | White-box cell (hop 1) | hex, r = 28 | `--tp-cell` | name + "hop 1 · caller/callee" |
@@ -112,7 +116,7 @@ Palette (all text pairs ≥ 4.5:1 on `--tp-bg`; see `tokens.css` for the full li
 
 - Layout: callers on the left, your callees in the middle-right, sealed cells in the far-right column, bedrock port tabs docked on the right edge (deduplicated by `contract_id` base, the part before `#`). Polar hop rings (1-hop, 2-hop) are decoration in `--tp-ring` with 15° ticks; they never carry data.
 - Above ~100 visible cells, render to canvas (SVG is fine below that). In BUNDLE MAP, cluster by name prefix before rendering.
-- Every graph cell is keyboard-focusable: arrow keys move between neighbours, Enter refocuses, Esc returns to the previous focus. An adjacency list in the inspector's PORTS tab is the accessible source of truth.
+- Every graph cell is keyboard-focusable: arrow keys move between neighbors, Enter refocuses, Esc returns to the previous focus. An adjacency list in the inspector's PORTS tab is the accessible source of truth.
 
 ## 6. Readout (inspector) rules
 
@@ -128,7 +132,7 @@ Palette (all text pairs ≥ 4.5:1 on `--tp-bg`; see `tokens.css` for the full li
 - Spacing scale 2/4/8/12/16/24/32 (`--tp-space-1..7`); density 8, built for a dense tool.
 - Radii: 2–3px for controls and chips, 6px for sealed plates. No pills (that was B's language).
 - Borders are 1px hairlines in `--tp-divider`. No drop shadows; depth comes from the surface steps `bg → panel → raised → selected`.
-- Motion: 120ms hover, 200ms panel changes, 320ms graph re-centre (cells tween to new positions; this preserves spatial continuity). Animate only transform and opacity. No idle or ambient animation: no scanning beams, blinking or ticker text. `prefers-reduced-motion` turns all durations to 0.
+- Motion: 120ms hover, 200ms panel changes, 320ms graph re-center (cells tween to new positions; this preserves spatial continuity). Animate only transform and opacity. No idle or ambient animation: no scanning beams, blinking or ticker text. `prefers-reduced-motion` turns all durations to 0.
 
 ## 8. Theming contract
 
@@ -148,7 +152,7 @@ Palette (all text pairs ≥ 4.5:1 on `--tp-bg`; see `tokens.css` for the full li
 - Decorative fake telemetry: CPU, temperature, memory, network meters, or random numbers (the concept art's filler).
 - Glow on text or edges; neon on large areas; pure `#FFFFFF` text.
 - Curved bezier "spaghetti" edges; drawing hop ≥ 3 cells.
-- Colour-only meaning; blinking, glitch effects, or scanlines in Astrogation.
+- Color-only meaning; blinking, glitch effects, or scanlines in Astrogation.
 - LCARS imitation (elbows, pills, Antonio caps): rejected direction B.
 - Light mode (not planned).
 

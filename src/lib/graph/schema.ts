@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 // Mirrors Schema.md (graph JSON, schema_version 1). Consumers must tolerate unknown future values.
 export interface SexprSpan {
   start_line: number; start_col: number; end_line: number; end_col: number

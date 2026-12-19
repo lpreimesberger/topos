@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import { describe, expect, it } from 'vitest'
 import { bedrockBaseId, bedrockFamily } from './model'
 import { cellByName, fixtureModel } from '../../test/fixture'
@@ -36,7 +38,7 @@ describe('buildModel', () => {
     const total = [...m.bedrockFamilies.values()].reduce((n, refs) => n + refs.length, 0)
     expect(total).toBe(28)
   })
-  it('normalises bedrock ids', () => {
+  it('normalizes bedrock ids', () => {
     expect(bedrockBaseId('binaric.chan.send_t/1#abcd')).toBe('binaric.chan.send_t/1')
     expect(bedrockBaseId('binaric.fs.read/1')).toBe('binaric.fs.read/1')
     expect(bedrockFamily('binaric.hw.gpio_watch_t')).toBe('binaric.hw')

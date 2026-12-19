@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import type { Cell } from '../graph/model'
 import { bedrockKey, type EdgeKind, type Hood } from '../graph/neighborhood'
 import { elbow } from './geometry'
@@ -9,8 +11,8 @@ export interface LaidNode {
   key: string
   kind: LaidKind
   column: ColumnName
-  x: number   // centre
-  y: number   // centre
+  x: number   // center
+  y: number   // center
   w: number
   h: number
   label: string
@@ -18,7 +20,7 @@ export interface LaidNode {
   title: string          // full text for tooltip / aria
   cellId: string | null  // null for bedrock
   isRoot: boolean
-  stub: number           // hidden further neighbours (+n)
+  stub: number           // hidden further neighbors (+n)
   compact: boolean
 }
 export interface LaidEdge { key: string; kind: EdgeKind; d: string }

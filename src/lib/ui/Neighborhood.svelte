@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
+-->
 <script lang="ts">
   import { tick } from 'svelte'
   import { app } from '../app/state.svelte'
@@ -47,9 +51,9 @@
   }
 </script>
 
-<section class="stage" class:ready bind:clientWidth={width} bind:clientHeight={height} aria-label="Neighbourhood graph">
+<section class="stage" class:ready bind:clientWidth={width} bind:clientHeight={height} aria-label="Neighborhood graph">
   <header class="ghead label">
-    Neighbourhood · <b>{app.hops}-hop</b> · centred on {hood?.focus.name}
+    Neighborhood · <b>{app.hops}-hop</b> · centered on {hood?.focus.name}
     <button class="hops" aria-pressed={app.hops === 2} onclick={() => (app.hops = app.hops === 2 ? 1 : 2)}>
       {app.hops === 2 ? 'Show 1-hop' : 'Show 2-hop'}
     </button>

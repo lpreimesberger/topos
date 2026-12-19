@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 import type { BedrockRef, Cell, GraphModel } from './model'
 
 export type EdgeKind = 'call' | 'sealed' | 'bedrock' | 'distant'

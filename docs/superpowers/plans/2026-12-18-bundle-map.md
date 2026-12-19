@@ -1,8 +1,12 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
+-->
 # Bundle Map Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add the `BUNDLE MAP` stage mode: every cell of the bundle grouped into territories, on a pan/zoom canvas with level-of-detail that scales to thousands of cells, used as a launchpad into `NEIGHBOURHOOD`.
+**Goal:** Add the `BUNDLE MAP` stage mode: every cell of the bundle grouped into territories, on a pan/zoom canvas with level-of-detail that scales to thousands of cells, used as a launchpad into `NEIGHBORHOOD`.
 
 **Architecture:** Pure TypeScript in `src/lib/map/` does the work, and each module is unit-tested:
 - `territories.ts`: assignment, depth, rows, conduits, runtime dock.
@@ -12,7 +16,7 @@
 - `hit.ts`: pointer hit-testing.
 - `draw.ts`: Canvas 2D rendering.
 
-`BundleMap.svelte` owns the camera and input. It draws to one `<canvas>` and adds an SVG overlay that reuses `HexCell` / `SealedPlate` when 100 or fewer cells are visible. `Stage.svelte` becomes a mode bar wrapped around `Neighbourhood.svelte` (the old Stage, moved unchanged) or `BundleMap.svelte`. The mode lives in the URL hash (`#/map/<name@hash>`).
+`BundleMap.svelte` owns the camera and input. It draws to one `<canvas>` and adds an SVG overlay that reuses `HexCell` / `SealedPlate` when 100 or fewer cells are visible. `Stage.svelte` becomes a mode bar wrapped around `Neighborhood.svelte` (the old Stage, moved unchanged) or `BundleMap.svelte`. The mode lives in the URL hash (`#/map/<name@hash>`).
 
 **Tech Stack:** Svelte 5 (runes), TypeScript, Vite, Vitest + jsdom + @testing-library/svelte. No new dependencies.
 
@@ -49,8 +53,8 @@
 | `src/lib/map/camera.ts` | camera maths, fit/focus/fly helpers |
 | `src/lib/map/lod.ts` | detail level, visible cells |
 | `src/lib/map/hit.ts` | hit-testing |
-| `src/lib/map/draw.ts` | canvas rendering + token colours |
-| `src/lib/ui/Neighbourhood.svelte` | the old `Stage.svelte`, moved without changes |
+| `src/lib/map/draw.ts` | canvas rendering + token colors |
+| `src/lib/ui/Neighborhood.svelte` | the old `Stage.svelte`, moved without changes |
 | `src/lib/ui/Stage.svelte` (rewrite) | mode bar + body |
 | `src/lib/ui/map/BundleMap.svelte` | canvas, camera, input, SVG overlay |
 | `src/lib/ui/map/MapDock.svelte` | runtime family toggles |
@@ -246,7 +250,7 @@ class AppState {
     this.mode = route?.mode ?? 'hood'
     const cell = (route?.ref ? resolveCellRef(m, route.ref) : null) ?? m.entry ?? m.cells[0] ?? null
     this.focusId = cell?.id ?? null
-    // Canonicalise bare-name, legacy or stale links to name@hash in place (no new history entry).
+    // Canonicalize bare-name, legacy or stale links to name@hash in place (no new history entry).
     if (route?.ref && cell) {
       const canon = routeHash(this.mode, cell)
       if (location.hash !== canon) history.replaceState(history.state, '', canon)
@@ -914,7 +918,7 @@ describe('packTerritories', () => {
       expect(t.y + t.h).toBeLessThanOrEqual(layout.height)
     }
   })
-  it('routes conduits between territory centres with a label point', () => {
+  it('routes conduits between territory centers with a label point', () => {
     expect(layout.conduits.length).toBeGreaterThan(0)
     for (const c of layout.conduits) {
       const a = layout.territoryByKey.get(c.from)!
@@ -956,7 +960,7 @@ describe('scale', () => {
 ```ts
 import type { Territory, TerritoryKind, TerritoryMap } from './territories'
 
-/** World units. At zoom 1 one pitch fits a labelled hex. */
+/** World units. At zoom 1 one pitch fits a labeled hex. */
 export const PITCH_X = 132
 export const PITCH_Y = 72
 export const HEAD = 40       // territory header (label, count)
@@ -1011,7 +1015,7 @@ function measure(t: Territory) {
   }
 }
 
-/** Shelf-pack territories in order; cells sit in centred lines, one depth group after another. */
+/** Shelf-pack territories in order; cells sit in centered lines, one depth group after another. */
 export function packTerritories(tm: TerritoryMap): MapLayout {
   const ms = tm.territories.map((t) => ({ t, ...measure(t) }))
   const area = ms.reduce((s, m) => s + (m.w + GAP) * (m.h + GAP), 0)
@@ -1120,7 +1124,7 @@ describe('camera', () => {
     expect(zoomAt(c, 0, 0, 1000).k).toBe(K_MAX)
     expect(zoomAt(c, 0, 0, 0.00001).k).toBe(K_MIN)
   })
-  it('fitRect centres the rect inside the margin', () => {
+  it('fitRect centers the rect inside the margin', () => {
     const c = fitRect({ x: 0, y: 0, w: 1000, h: 500 }, 600, 400, 50)
     expect(c.k).toBe(0.5)
     expect(toScreen(c, 500, 250)).toEqual([300, 200])
@@ -1234,7 +1238,7 @@ export function easeOut(t: number): number {
   return 1 - (1 - t) ** 3
 }
 
-/** Fit the cell's territory, with k clamped to the cells level; centre on the cell if the clamp zoomed in. */
+/** Fit the cell's territory, with k clamped to the cells level; center on the cell if the clamp zoomed in. */
 export function focusCamera(layout: MapLayout, cellId: string, vw: number, vh: number): Camera | null {
   const cell = layout.cellById.get(cellId)
   if (!cell) return null
@@ -1254,7 +1258,7 @@ import { PITCH_X, type MapLayout, type PlacedCell } from './pack'
 export type Detail = 'territories' | 'density' | 'cells'
 
 export const DENSITY_PX = 14  // on-screen cell pitch where dots appear
-export const CELLS_PX = 80    // on-screen cell pitch where labelled cells appear
+export const CELLS_PX = 80    // on-screen cell pitch where labeled cells appear
 export const OVERLAY_MAX = 100 // MASTER.md §5: SVG below ~100 visible cells, canvas above
 
 export function detailFor(k: number): Detail {
@@ -1404,7 +1408,7 @@ import { viewRect, type Camera, type Rect } from './camera'
 import type { Detail } from './lod'
 import { NOTCH, PITCH_X, type MapLayout, type PlacedTerritory } from './pack'
 
-/** Colours come from the sealed --tp-* tokens at draw time; the fallbacks are Astrogation's values. */
+/** Colors come from the sealed --tp-* tokens at draw time; the fallbacks are Astrogation's values. */
 export interface MapColors {
   bg: string; panel: string; wall: string; text: string; text2: string; muted: string; decor: string
   cell: string; distant: string; focus: string; call: string; sealed: string; sealedPlate: string
@@ -1441,7 +1445,7 @@ export interface DrawState {
   hoverId: string | null
   hoverTerritory: string | null
   cursorTerritory: string | null
-  highlight: Set<string> | null // emphasised cells; everything else is dimmed
+  highlight: Set<string> | null // emphasized cells; everything else is dimmed
   overlay: boolean              // the SVG overlay draws the cell glyphs
 }
 
@@ -1540,7 +1544,7 @@ export function drawMap(ctx: CanvasRenderingContext2D, layout: MapLayout, model:
     ctx.stroke()
     ctx.globalAlpha = 1
 
-    // 4. The hovered cell's calls, in full colour.
+    // 4. The hovered cell's calls, in full color.
     const hover = s.hoverId ? model.byId.get(s.hoverId) : undefined
     const hp = hover ? layout.cellById.get(hover.id) : undefined
     if (hover && hp) {
@@ -1652,7 +1656,7 @@ export function drawMap(ctx: CanvasRenderingContext2D, layout: MapLayout, model:
 
 ```bash
 git add src/lib/map/draw.ts src/lib/map/draw.test.ts
-git commit -m "feat(map): canvas renderer with token colours, culling, level-of-detail and highlight dimming"
+git commit -m "feat(map): canvas renderer with token colors, culling, level-of-detail and highlight dimming"
 ```
 
 ---
@@ -1660,16 +1664,16 @@ git commit -m "feat(map): canvas renderer with token colours, culling, level-of-
 ### Task 7: Stage mode bar
 
 **Files:**
-- Move: `src/lib/ui/Stage.svelte` → `src/lib/ui/Neighbourhood.svelte` (content unchanged)
+- Move: `src/lib/ui/Stage.svelte` → `src/lib/ui/Neighborhood.svelte` (content unchanged)
 - Create (new content): `src/lib/ui/Stage.svelte`
 - Create: `src/lib/ui/map/BundleMap.svelte` (placeholder, replaced in Task 8)
 - Modify: `src/App.svelte` (the `m` key)
 - Test: `src/lib/ui/Stage.test.ts` (append)
 
-- [ ] **Step 1: Move the neighbourhood view without changing it:**
+- [ ] **Step 1: Move the neighborhood view without changing it:**
 
 ```bash
-git mv src/lib/ui/Stage.svelte src/lib/ui/Neighbourhood.svelte
+git mv src/lib/ui/Stage.svelte src/lib/ui/Neighborhood.svelte
 ```
 
 - [ ] **Step 2: Create a placeholder `src/lib/ui/map/BundleMap.svelte`:**
@@ -1683,20 +1687,20 @@ git mv src/lib/ui/Stage.svelte src/lib/ui/Neighbourhood.svelte
 ```svelte
 <script lang="ts">
   import { app } from '../app/state.svelte'
-  import Neighbourhood from './Neighbourhood.svelte'
+  import Neighborhood from './Neighborhood.svelte'
   import BundleMap from './map/BundleMap.svelte'
 </script>
 
 <div class="stage-shell">
   <div class="modes label" role="group" aria-label="Stage mode">
-    <button aria-pressed={app.mode === 'hood'} onclick={() => app.setMode('hood')}>Neighbourhood</button>
+    <button aria-pressed={app.mode === 'hood'} onclick={() => app.setMode('hood')}>Neighborhood</button>
     <button aria-pressed={app.mode === 'map'} onclick={() => app.setMode('map')} title="Bundle map (m)">Bundle map</button>
   </div>
   <div class="body">
     {#if app.mode === 'map'}
       <BundleMap />
     {:else}
-      <Neighbourhood />
+      <Neighborhood />
     {/if}
   </div>
 </div>
@@ -1736,7 +1740,7 @@ import { fireEvent, render, screen } from '@testing-library/svelte'
 ```ts
   it('switches to the bundle map and back with the mode bar', async () => {
     render(Stage)
-    const hood = screen.getByRole('button', { name: 'Neighbourhood' })
+    const hood = screen.getByRole('button', { name: 'Neighborhood' })
     const map = screen.getByRole('button', { name: 'Bundle map' })
     expect(hood).toHaveAttribute('aria-pressed', 'true')
     await fireEvent.click(map)
@@ -1754,8 +1758,8 @@ import { fireEvent, render, screen } from '@testing-library/svelte'
 - [ ] **Step 7: Commit**
 
 ```bash
-git add src/lib/ui/Neighbourhood.svelte src/lib/ui/Stage.svelte src/lib/ui/Stage.test.ts src/lib/ui/map/BundleMap.svelte src/App.svelte
-git commit -m "feat(ui): stage mode bar (Neighbourhood / Bundle map, m key); neighbourhood view moved to its own component"
+git add src/lib/ui/Neighborhood.svelte src/lib/ui/Stage.svelte src/lib/ui/Stage.test.ts src/lib/ui/map/BundleMap.svelte src/App.svelte
+git commit -m "feat(ui): stage mode bar (Neighborhood / Bundle map, m key); neighborhood view moved to its own component"
 ```
 
 ---
@@ -1781,7 +1785,7 @@ describe('BundleMap', () => {
     history.replaceState(null, '', '#/map/plain_stream_file')
     app.load(fixtureText(), 'fixture')
   })
-  it('summarises the bundle on the canvas', () => {
+  it('summarizes the bundle on the canvas', () => {
     render(BundleMap)
     expect(app.mode).toBe('map')
     expect(screen.getByRole('img', { name: 'Bundle map: 46 cells in 5 territories' })).toBeInTheDocument()
@@ -1958,7 +1962,7 @@ describe('BundleMap', () => {
     if (!canvas || !layout || !app.model || !width || !height) return
     const ctx = canvas.getContext('2d')
     if (!ctx) return // jsdom
-    void app.theme // redraw with the new token colours when the theme changes
+    void app.theme // redraw with the new token colors when the theme changes
     const dpr = window.devicePixelRatio || 1
     const bw = Math.round(width * dpr)
     const bh = Math.round(height * dpr)
@@ -2031,7 +2035,7 @@ describe('BundleMap', () => {
     if (h?.kind === 'cell') app.go(h.id, 'hood')
   }
 
-  /** First activation selects; activating the selected cell opens it in the neighbourhood. */
+  /** First activation selects; activating the selected cell opens it in the neighborhood. */
   function activate(id: string) {
     if (app.focusId === id) app.go(id, 'hood')
     else app.go(id)
@@ -2039,7 +2043,7 @@ describe('BundleMap', () => {
 
   // ---- keyboard ----
   const DIRS: Record<string, Dir> = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }
-  function zoomCentre(f: number) {
+  function zoomCenter(f: number) {
     cancelAnimationFrame(anim)
     cam = zoomAt(cam, width / 2, height / 2, f)
   }
@@ -2047,8 +2051,8 @@ describe('BundleMap', () => {
     if (!layout || !width) return
     const onCell = !!(e.target as Element).closest?.('[data-key]')
     const dir = DIRS[e.key]
-    if (e.key === '+' || e.key === '=') zoomCentre(1.25)
-    else if (e.key === '-') zoomCentre(0.8)
+    if (e.key === '+' || e.key === '=') zoomCenter(1.25)
+    else if (e.key === '-') zoomCenter(0.8)
     else if (e.key === '0') fly(fitAll(layout, width, height))
     else if (e.key === 'Escape') {
       const all = fitAll(layout, width, height)
@@ -2068,7 +2072,7 @@ describe('BundleMap', () => {
     e.preventDefault()
   }
 
-  // ---- SVG overlay nodes (reuse the neighbourhood components) ----
+  // ---- SVG overlay nodes (reuse the neighborhood components) ----
   function overlayNode(p: PlacedCell): LaidNode {
     const c = app.model!.byId.get(p.id)!
     const sealed = c.tier === 'sealed'

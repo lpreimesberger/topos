@@ -1,19 +1,23 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
+-->
 <script lang="ts">
   import { app } from '../app/state.svelte'
-  import Neighbourhood from './Neighbourhood.svelte'
+  import Neighborhood from './Neighborhood.svelte'
   import BundleMap from './map/BundleMap.svelte'
 </script>
 
 <div class="stage-shell">
   <div class="modes label" role="group" aria-label="Stage mode">
-    <button aria-pressed={app.mode === 'hood'} onclick={() => app.setMode('hood')}>Neighbourhood</button>
+    <button aria-pressed={app.mode === 'hood'} onclick={() => app.setMode('hood')}>Neighborhood</button>
     <button aria-pressed={app.mode === 'map'} onclick={() => app.setMode('map')} title="Bundle map (m)">Bundle map</button>
   </div>
   <div class="body">
     {#if app.mode === 'map'}
       <BundleMap />
     {:else}
-      <Neighbourhood />
+      <Neighborhood />
     {/if}
   </div>
 </div>

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Camp, Lee Preimesberger
 // Deterministic schema-v1 graph generator for scale testing the bundle map.
 // Usage: node scripts/synthetic.mjs [out.json] [cells]
 import { writeFileSync } from 'node:fs'
