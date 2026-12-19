@@ -10,6 +10,7 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
   import { buildReadout } from '../readout/readout'
   import { sexprHighlight, sexprLanguage } from '../readout/sexpr-lang'
   import { readoutDecorations } from '../readout/decorations'
+  import { keywordHover } from '../readout/hover'
 
   let { cell, decorated }: { cell: Cell; decorated: boolean } = $props()
   let host: HTMLDivElement
@@ -22,6 +23,7 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
       EditorState.readOnly.of(true),
       sexprLanguage,
       sexprHighlight,
+      keywordHover(),
     ]
     if (deco && app.model) extensions.push(readoutDecorations(buildReadout(c, app.model), (id) => app.go(id)))
     return EditorState.create({ doc: c.raw.sexpr, extensions })

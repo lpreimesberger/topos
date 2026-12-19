@@ -285,7 +285,7 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
       </svg>
     {/if}
 
-    <div class="info label mono" aria-hidden="true">{summary} · {detail}</div>
+    <div class="info label mono" aria-hidden="true" data-hint="territories">{summary} · {detail}</div>
     {#if tmap}
       <MapDock families={tmap.dock} pressed={family} onpress={(f) => (family = f)} />
     {/if}
@@ -302,6 +302,6 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
   .overlay .slot.dim { opacity: 0.25; }
   .overlay :global(.node) { transition: none; }
   .hatch-line { stroke: var(--tp-sealed-strong); stroke-width: 2; opacity: 0.5; }
-  .info { position: absolute; left: var(--tp-space-5); bottom: var(--tp-space-4); color: var(--tp-text-muted); pointer-events: none; }
+  .info { position: absolute; left: var(--tp-space-5); bottom: var(--tp-space-4); color: var(--tp-text-muted); }
   .empty { display: grid; place-content: center; height: 100%; color: var(--tp-text-muted); }
 </style>

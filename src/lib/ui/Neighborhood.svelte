@@ -54,7 +54,7 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
 <section class="stage" class:ready bind:clientWidth={width} bind:clientHeight={height} aria-label="Neighborhood graph">
   <header class="ghead label">
     Neighborhood · <b>{app.hops}-hop</b> · centered on {hood?.focus.name}
-    <button class="hops" aria-pressed={app.hops === 2} onclick={() => (app.hops = app.hops === 2 ? 1 : 2)}>
+    <button class="hops" data-hint="hops" aria-pressed={app.hops === 2} onclick={() => (app.hops = app.hops === 2 ? 1 : 2)}>
       {app.hops === 2 ? 'Show 1-hop' : 'Show 2-hop'}
     </button>
   </header>
@@ -107,10 +107,10 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
   {/if}
 
   <div class="legend mono" aria-hidden="true">
-    <span><i class="call"></i>call</span>
-    <span><i class="sealed"></i>sealed cell</span>
-    <span><i class="bedrock"></i>runtime</span>
-    <span class="cell">⬡ your cell</span>
+    <span data-hint="legend-call"><i class="call"></i>call</span>
+    <span data-hint="sealed"><i class="sealed"></i>sealed cell</span>
+    <span data-hint="bedrock"><i class="bedrock"></i>runtime</span>
+    <span class="cell" data-hint="cell">⬡ your cell</span>
   </div>
 </section>
 

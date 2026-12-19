@@ -15,25 +15,25 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
 </script>
 
 {#snippet portRow(p: PortJson, name: string)}
-  <li><span class="pname">{name}</span> <span class="ptype" class:linear={p.is_linear}>{p.type}</span></li>
+  <li><span class="pname">{name}</span> <span class="ptype" class:linear={p.is_linear} data-hint={p.is_linear ? 'linear' : undefined}>{p.type}</span></li>
 {/snippet}
 
 <div class="ports mono">
-  <h3 class="label">In</h3>
+  <h3 class="label" data-hint="ports-in">In</h3>
   <ul>{#each body?.args ?? [] as p, i (i)}{@render portRow(p, portName(p, i))}{/each}</ul>
-  <h3 class="label">Out</h3>
+  <h3 class="label" data-hint="ports-out">Out</h3>
   <ul>{#each body?.results ?? [] as p, i (i)}{@render portRow(p, `→ ${i}`)}{/each}</ul>
 
-  <h3 class="label">Called by · {cell.callers.length}</h3>
+  <h3 class="label" data-hint="ports-callers">Called by · {cell.callers.length}</h3>
   <ul>{#each cellsOf(cell.callers) as c (c.id)}<li><button onclick={() => app.go(c.id)}>{c.name}</button></li>{/each}</ul>
-  <h3 class="label">Calls · {cell.callees.length}</h3>
+  <h3 class="label" data-hint="ports-calls">Calls · {cell.callees.length}</h3>
   <ul>
     {#each cellsOf(cell.callees) as c (c.id)}
       <li><button class:sealed={c.tier === 'sealed'} onclick={() => app.go(c.id)}>{c.name}</button>{#if c.tier === 'sealed'} <span class="tag">SEALED</span>{/if}</li>
     {/each}
   </ul>
-  <h3 class="label">Runtime · {cell.bedrock.length}</h3>
-  <ul>{#each cell.bedrock as r (r.baseId)}<li class="br"><span>{r.baseId}</span> <span class="ptype">{r.capLaw}</span></li>{/each}</ul>
+  <h3 class="label" data-hint="ports-runtime">Runtime · {cell.bedrock.length}</h3>
+  <ul>{#each cell.bedrock as r (r.baseId)}<li class="br"><span>{r.baseId}</span> <span class="ptype" data-hint="cap-law">{r.capLaw}</span></li>{/each}</ul>
 </div>
 
 <style>

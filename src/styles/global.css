@@ -25,3 +25,32 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
 }
+
+/* Hover help (Hints.svelte and the readout keyword hover). */
+[data-hint]:not(button):not(a):not(summary) { cursor: help; }
+.tp-hint {
+  max-width: 320px;
+  padding: var(--tp-space-3) var(--tp-space-4);
+  background: var(--tp-raised);
+  border: var(--tp-line) solid var(--tp-control-border);
+  border-left: 2px solid var(--tp-focus);
+  border-radius: var(--tp-radius);
+  font: var(--tp-fs-sm)/1.45 var(--tp-font-ui);
+  color: var(--tp-text-2);
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: normal;
+  animation: tp-hint-in var(--tp-dur-fast) var(--tp-ease);
+}
+.tp-hint-term {
+  font: var(--tp-fs-xs) var(--tp-font-mono);
+  letter-spacing: .04em;
+  color: var(--tp-focus);
+  margin-bottom: 2px;
+}
+.tp-hint-body { margin: 0; }
+.tp-hint-list { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--tp-space-3); margin: var(--tp-space-2) 0 0; font-size: var(--tp-fs-xs); }
+.tp-hint-list dt { font-family: var(--tp-font-mono); color: var(--tp-call); }
+.tp-hint-list dd { margin: 0; }
+.tp-hint-detail { margin-top: var(--tp-space-2); font: var(--tp-fs-xs) var(--tp-font-mono); color: var(--tp-text-muted); overflow-wrap: anywhere; }
+@keyframes tp-hint-in { from { opacity: 0; } to { opacity: 1; } }

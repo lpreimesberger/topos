@@ -7,12 +7,15 @@ import type { LineNote, Readout, RegionBand } from './readout'
 const LOCK_SVG =
   '<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5.5" width="8" height="6" rx="1" fill="currentColor"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
 
+const NOTE_HINT: Record<LineNote['kind'], string> = { bedrock: 'note-runtime', 'sealed-call': 'note-sealed', loop: 'note-loop' }
+
 class NoteWidget extends WidgetType {
   constructor(readonly note: LineNote) { super() }
   eq(other: NoteWidget) { return other.note.text === this.note.text && other.note.kind === this.note.kind }
   toDOM() {
     const el = document.createElement('span')
     el.className = `tp-note tp-note-${this.note.kind}`
+    el.dataset.hint = NOTE_HINT[this.note.kind]
     el.append('  ↳ ')
     if (this.note.kind === 'sealed-call') {
       const icon = document.createElement('span')

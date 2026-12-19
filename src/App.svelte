@@ -10,6 +10,7 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
   import Stage from './lib/ui/Stage.svelte'
   import Inspector from './lib/ui/Inspector.svelte'
   import StatusBar from './lib/ui/StatusBar.svelte'
+  import Hints from './lib/ui/Hints.svelte'
 
   let dragging = $state(false)
 
@@ -82,6 +83,7 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
     <Inspector />
   {/if}
   <StatusBar />
+  <Hints />
 </div>
 
 <style>

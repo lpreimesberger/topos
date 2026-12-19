@@ -43,19 +43,19 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
   <input id="cell-search" class="search mono" type="search" placeholder="Search cells  /" bind:value={query} />
   {#if g}
     <div class="scroll">
-      <h2 class="label">Roots · {g.counts.roots}</h2>
+      <h2 class="label" data-hint="index-roots">Roots · {g.counts.roots}</h2>
       <ul>{#each g.roots as r (r.id)}{@render rowButton(r)}{/each}</ul>
 
-      <h2 class="label">Cells · {g.counts.local}</h2>
+      <h2 class="label" data-hint="index-cells">Cells · {g.counts.local}</h2>
       <ul>{#each g.local as r (r.id)}{@render rowButton(r)}{/each}</ul>
 
-      <h2 class="label">Sealed · {g.counts.sealed}</h2>
+      <h2 class="label" data-hint="index-sealed">Sealed · {g.counts.sealed}</h2>
       {#each g.sealed as p (p.key)}
         <h3 class="pkg mono">{p.key}</h3>
         <ul>{#each p.rows as r (r.id)}{@render rowButton(r)}{/each}</ul>
       {/each}
 
-      <h2 class="label">Bedrock · {g.counts.bedrock}</h2>
+      <h2 class="label" data-hint="index-bedrock">Bedrock · {g.counts.bedrock}</h2>
       {#each g.bedrock as f (f.family)}
         <details open={query !== ''}>
           <summary class="pkg mono">{f.family}</summary>

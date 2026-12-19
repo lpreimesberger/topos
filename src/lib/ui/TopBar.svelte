@@ -41,9 +41,9 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
     {/each}
   </nav>
   <span class="grow"></span>
-  <span class="chip {sig.tone}" title="Reported by binaric when the graph was exported. Topos displays it and does not re-verify signatures.">{sig.tone === 'ok' ? '● ' : ''}{sig.text}</span>
-  {#if counts}<span class="chip">{counts}</span>{/if}
-  <button class="chip open" onclick={() => input.click()}>OPEN GRAPH</button>
+  <span class="chip {sig.tone}" data-hint="signature">{sig.tone === 'ok' ? '● ' : ''}{sig.text}</span>
+  {#if counts}<span class="chip" data-hint="bundle-counts">{counts}</span>{/if}
+  <button class="chip open" data-hint="open-graph" onclick={() => input.click()}>OPEN GRAPH</button>
   <input
     bind:this={input}
     type="file"

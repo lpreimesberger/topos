@@ -11,7 +11,7 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
 
 {#if families.length}
   <nav class="dock" aria-label="Runtime families">
-    <div class="label head">Runtime</div>
+    <div class="label head" data-hint="runtime-families">Runtime</div>
     {#each families as f (f.family)}
       <button
         class="tab mono"

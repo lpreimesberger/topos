@@ -27,22 +27,22 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
   {#if cell && counts}
     <header class="ih">
       <h2 class="title mono">{#if cell.tier === 'sealed'}<Lock size={13} /> {/if}{cell.name}</h2>
-      <div class="meta mono">#{cell.shortHash} · {cell.raw.regions.length} regions · {counts.total} ops{cell.hasLoop ? ' · loop' : ''}</div>
+      <div class="meta mono"><span data-hint="hash" data-hint-detail={cell.id}>#{cell.shortHash}</span> · <span data-hint="regions">{cell.raw.regions.length} regions</span> · <span data-hint="ops">{counts.total} ops</span>{#if cell.hasLoop} · <span data-hint="loop">loop</span>{/if}</div>
       {#if origin}
-        <div class="origin mono">
+        <div class="origin mono" data-hint="sealed">
           SEALED {origin.package}@{origin.seq} · {origin.license} · author {origin.author_fingerprint.slice(0, 12)}
         </div>
       {/if}
       <div class="chips">
-        <span class="chip eff">EFFECTS {effects.join(' ') || 'pure'}</span>
-        {#if linear.length}<span class="chip lin">LINEAR {linear.join(' ')}</span>{/if}
-        {#if cell.isRoot}<span class="chip">ROOT</span>{/if}
+        <span class="chip eff" data-hint="effects" data-hint-effects={effects.join(' ') || 'pure'}>EFFECTS {effects.join(' ') || 'pure'}</span>
+        {#if linear.length}<span class="chip lin" data-hint="linear">LINEAR {linear.join(' ')}</span>{/if}
+        {#if cell.isRoot}<span class="chip" data-hint="root">ROOT</span>{/if}
       </div>
     </header>
 
     <div class="tabs" role="tablist">
       {#each TABS as t (t.id)}
-        <button role="tab" aria-selected={app.inspectorTab === t.id} onclick={() => (app.inspectorTab = t.id)}>{t.label}</button>
+        <button role="tab" data-hint="tab-{t.id}" aria-selected={app.inspectorTab === t.id} onclick={() => (app.inspectorTab = t.id)}>{t.label}</button>
       {/each}
     </div>
 

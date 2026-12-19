@@ -10,8 +10,8 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
 
 <div class="stage-shell">
   <div class="modes label" role="group" aria-label="Stage mode">
-    <button aria-pressed={app.mode === 'hood'} onclick={() => app.setMode('hood')}>Neighborhood</button>
-    <button aria-pressed={app.mode === 'map'} onclick={() => app.setMode('map')} title="Bundle map (m)">Bundle map</button>
+    <button data-hint="mode-hood" data-hint-detail="Shortcut: m" aria-pressed={app.mode === 'hood'} onclick={() => app.setMode('hood')}>Neighborhood</button>
+    <button data-hint="mode-map" data-hint-detail="Shortcut: m" aria-pressed={app.mode === 'map'} onclick={() => app.setMode('map')}>Bundle map</button>
   </div>
   <div class="body">
     {#if app.mode === 'map'}

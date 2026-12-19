@@ -17,12 +17,12 @@ SPDX-FileCopyrightText: Copyright (c) 2026 Creative Artistic Technology (CAT) Ca
 </script>
 
 <footer class="status mono">
-  <span class="mode" title="Editing arrives in the editor phase">READ-ONLY</span>
-  <span>schema v{app.model?.doc.schema_version ?? '—'}</span>
-  {#if counts}<span>θ {counts.theta} · γ {counts.gamma} · μ {counts.match} · bedrock {counts.bedrock} · ops {counts.total}</span>{/if}
+  <span class="mode" data-hint="read-only">READ-ONLY</span>
+  <span data-hint="schema">schema v{app.model?.doc.schema_version ?? '—'}</span>
+  {#if counts}<span><span data-hint="count-theta">θ {counts.theta}</span> · <span data-hint="count-gamma">γ {counts.gamma}</span> · <span data-hint="count-match">μ {counts.match}</span> · <span data-hint="count-bedrock">bedrock {counts.bedrock}</span> · <span data-hint="ops">ops {counts.total}</span></span>{/if}
   <span class="grow"></span>
-  {#if effects}<span>effects {effects}</span>{/if}
-  {#if bundleId}<span title={bundleId}>bundle {bundleId.slice(0, 8)}…{bundleId.slice(-4)}</span>{/if}
+  {#if effects}<span data-hint="effects" data-hint-effects={effects}>effects {effects}</span>{/if}
+  {#if bundleId}<span data-hint="bundle-id" data-hint-detail={bundleId}>bundle {bundleId.slice(0, 8)}…{bundleId.slice(-4)}</span>{/if}
   <button class="theme" onclick={() => app.toggleTheme()} aria-label="Toggle theme">THEME {app.theme.toUpperCase()}</button>
 </footer>
 
